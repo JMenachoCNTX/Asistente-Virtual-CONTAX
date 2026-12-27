@@ -2,7 +2,7 @@
    Estos datos de Firebase son públicos por diseño (identifican el proyecto, no son contraseñas).
    NUNCA poner aquí claves de DeepSeek, Gemini ni datos de clientes: el repositorio es público. */
 window.CONFIG = {
-  version: '0.3.1',
+  version: '0.4',
   firebase: {
     apiKey: 'AIzaSyBpM9KykHm7H0zeMGCD7ub50bw9irpo-eA',
     authDomain: 'asistente-virtual-contax.firebaseapp.com',

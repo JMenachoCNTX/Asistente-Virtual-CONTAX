@@ -1,6 +1,15 @@
 /* Micrófono: graba, corta solo al terminar de hablar y devuelve un WAV en base64 (16 kHz, mono) */
 window.MICROFONO = (function () {
-  var activo = null;
+  var activo = null, flujo = null, ctx = null;
+  /* El micrófono se pide UNA sola vez: el flujo queda guardado (en silencio) para que el iPad no pregunte en cada toque */
+  function sirve() { return flujo && flujo.getAudioTracks().some(function (t) { return t.readyState === 'live' && !t.muted; }); }
+  function silenciar(si) { if (flujo) flujo.getAudioTracks().forEach(function (t) { t.enabled = !si; }); }
+  function pedir() {
+    if (sirve()) { silenciar(false); return Promise.resolve(flujo); }
+    if (flujo) flujo.getTracks().forEach(function (t) { t.stop(); });
+    flujo = null;
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (f) { flujo = f; return f; });
+  }
   function aWav(trozos, total, hz) {
     var todo = new Float32Array(total), p = 0, i;
     trozos.forEach(function (t) { todo.set(t, p); p += t.length; });
@@ -21,14 +30,15 @@ window.MICROFONO = (function () {
   function empezar(op) {
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !Ctx) return op.error(new Error('sin-microfono'));
-    var ctx = new Ctx(), yo = { cancelado: false }; activo = yo;
+    var yo = { cancelado: false }; activo = yo;
+    if (!ctx || ctx.state === 'closed') ctx = new Ctx();
     if (ctx.resume) ctx.resume();
     yo.terminar = function () { yo.cancelado = true; };
     yo.cancelar = function () { yo.cancelado = true; };
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (flujo) {
-      function apagar() { flujo.getTracks().forEach(function (t) { t.stop(); }); ctx.close(); if (activo === yo) activo = null; }
+    pedir().then(function (f) {
+      function apagar() { if (activo === yo) { activo = null; silenciar(true); } }
       if (yo.cancelado) { apagar(); return op.listo(null); }
-      var src = ctx.createMediaStreamSource(flujo), nodo = ctx.createScriptProcessor(4096, 1, 1);
+      var src = ctx.createMediaStreamSource(f), nodo = ctx.createScriptProcessor(4096, 1, 1);
       var trozos = [], total = 0, hz = ctx.sampleRate, piso = 0.01, hablo = 0, callado = 0, cerrado = false;
       function cerrar(enviar) {
         if (cerrado) return; cerrado = true; nodo.onaudioprocess = null; nodo.disconnect(); src.disconnect(); apagar();
@@ -51,7 +61,7 @@ window.MICROFONO = (function () {
       };
       src.connect(nodo); nodo.connect(ctx.destination);
       op.grabando();
-    }).catch(function (e) { ctx.close(); activo = null; op.error(e); });
+    }).catch(function (e) { if (activo === yo) activo = null; op.error(e); });
   }
   return {
     empezar: empezar,

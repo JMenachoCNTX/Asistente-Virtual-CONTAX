@@ -15,7 +15,9 @@ Terminal de consultas por voz: la persona toca el micrófono en la tablet (iPad 
 ## Servicios
 - Firebase `asistente-virtual-contax` (cuenta info@contaxbolivia.com), plan gratis Spark. IA: Firebase AI Logic (Gemini Developer API), protegida con App Check.
 - Realtime Database: `salas/{código de 6 números}/mensaje` y `/tv`. Guarda solo el último mensaje.
-- Se publica con GitHub Pages, rama `main`.
+- Se publica con GitHub Pages, rama `main`, en `asistente.contaxbolivia.com` (archivo `CNAME`, no borrar; DNS en Squarespace; dominio autorizado en la clave reCAPTCHA).
+- La TV se gira a mano (botón «Pantalla» en la pantalla del código; OK en el control la vuelve a abrir). En `tv.html` las medidas usan `--a` y `--b` en vez de `vw` y `vh`.
+- El micrófono se pide una sola vez por sesión: `microfono.js` guarda el flujo en silencio.
 
 ## Cuidados
 - **Repositorio PÚBLICO:** nunca subir claves privadas ni datos de clientes.
