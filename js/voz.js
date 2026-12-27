@@ -17,7 +17,7 @@ window.VOZ = (function () {
     /* Los iPad solo hablan si la primera vez fue con un toque */
     despertar: function () { if (!s) return; try { s.cancel(); var u = new SpeechSynthesisUtterance(' '); u.volume = 0; s.speak(u); } catch (e) {} },
     callar: function () { turno++; if (s) try { s.cancel(); } catch (e) {} },
-    decir: function (texto, alTerminar) {
+    decir: function (texto, alTerminar, alFrase) { /* alFrase: para los subtítulos */
       var mio = ++turno, listo = false;
       function fin() { if (listo) return; listo = true; if (mio === turno && alTerminar) alTerminar(); }
       var espera = 4000 + texto.length * 95;
@@ -28,6 +28,7 @@ window.VOZ = (function () {
       function seguir() {
         if (mio !== turno) return;
         if (i >= partes.length) return fin();
+        if (alFrase) alFrase(partes[i].trim());
         var u = new SpeechSynthesisUtterance(partes[i++]);
         u.lang = v ? v.lang : 'es-MX'; if (v) u.voice = v; u.rate = 1;
         u.onend = seguir; u.onerror = seguir;

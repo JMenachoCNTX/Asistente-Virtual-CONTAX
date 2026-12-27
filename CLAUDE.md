@@ -8,7 +8,7 @@ Terminal de consultas por voz: la persona toca el micrófono en la tablet (iPad 
 - `config.js` — versión, Firebase, clave de sitio reCAPTCHA y modelos de IA.
 - `conocimiento.js` — lo que sabe el asistente (información pública de contaxbolivia.com). Aquí se le enseña.
 - `js/microfono.js` (graba y corta con el silencio), `js/voz.js` (lee en voz alta).
-- `js/personaje.js` y `video/` — el contador en video: `espera` (sentado), `levanta` (se para) y `habla` (gesticula). Salen de un solo video de 5 s hecho por Jhonny con la app Vibes. Al cambiarlos, subir el `?v=` dentro de `personaje.js`.
+- `js/personaje.js` y `video/` — el contador en video: `espera` (se levanta y se acerca, en bucle continuo) y `habla` (de pie, mientras responde). A pantalla completa; controles pequeños abajo. Salen de un solo video de 5 s hecho por Jhonny con la app Vibes. Al cambiarlos, subir el `?v=` dentro de `personaje.js`.
 - `src/nube.js` — Firebase (IA y enlace con la TV). Se compila a `js/nube.js` con `npm install` y `npm run compilar`. No editar `js/nube.js`.
 - `reglas-base-de-datos.json` — copia de las reglas de Realtime Database.
 

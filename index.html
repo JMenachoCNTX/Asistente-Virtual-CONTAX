@@ -6,65 +6,52 @@
 <title>Asistente Virtual CONTAX</title>
 <link rel="apple-touch-icon" href="img/icono-app-principal-180.png"><link rel="icon" href="img/icono-app-principal-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=0.2.1">
+<link rel="stylesheet" href="estilo.css?v=0.3">
 <style>
-.app{position:absolute;top:0;left:0;right:0;bottom:0;padding:24px 32px;padding-top:calc(24px + env(safe-area-inset-top));display:flex;flex-direction:column}
-.barra{margin-left:52%;padding-left:16px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
-.barra>img{height:36px;display:block}
-.der{display:flex;align-items:center}
-#inicio{border:0;background:var(--panel);border-radius:14px;height:54px;padding:0 18px 0 14px;margin-right:10px;font-size:17px;display:flex;align-items:center}
-#inicio svg{width:24px;height:24px;margin-right:8px}
+.logo{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));left:20px;height:24px;opacity:.75}
+.app{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(14px + env(safe-area-inset-bottom));text-align:center}
+#charla{display:none}.con-charla #charla{display:inline-block;max-width:820px;background:rgba(2,16,42,.5);border-radius:14px;padding:8px 18px}
+#preg{color:var(--suave);font-size:15px;margin-bottom:4px;text-shadow:0 1px 4px #02102a}
+#resp{font-size:20px;line-height:1.38;max-width:820px;max-height:23vh;margin:0 auto;overflow:auto;-webkit-overflow-scrolling:touch;text-shadow:0 1px 5px #02102a}
+#ayuda{font-size:15px;color:#dbe4ef;min-height:20px;margin:8px 0;text-shadow:0 1px 4px #02102a}
+.controles{display:flex;align-items:center}
+.controles>div{flex:1;display:flex}.controles>div:last-child{justify-content:flex-end}
+.controles button{border:1px solid rgba(255,255,255,.22);background:rgba(10,30,66,.42)}
+#inicio{border-radius:22px;height:44px;padding:0 16px 0 12px;font-size:14px;display:flex;align-items:center}
+#inicio svg{width:20px;height:20px;margin-right:6px}
 .en-inicio #inicio{visibility:hidden}
-.donde{display:flex;background:var(--panel);border-radius:14px;padding:4px}
-.donde button{border:0;background:none;padding:12px 20px;border-radius:11px;font-size:17px;color:var(--suave);min-height:46px}
-.donde button[aria-pressed=true]{background:#fff;color:var(--fondo);font-weight:600}
-.foto{left:0;bottom:0;top:0;width:52%}
-.lado{position:relative;z-index:1;margin-left:52%;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-left:16px}
-#titulo{font-size:34px;font-weight:500;line-height:1.2}
-#preg{color:var(--suave);font-size:19px;line-height:1.4;margin-bottom:12px}
-#resp{font-size:25px;line-height:1.42;max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}
-.mic{position:relative;width:168px;height:168px;margin:34px 0 18px;border:0;border-radius:50%;background:var(--azul);flex:none;box-shadow:0 0 0 calc(var(--n,0)*46px) rgba(47,107,255,.32)}
-.mic svg{width:74px;height:74px;display:block;margin:auto}
+.donde{display:flex}
+.donde button{height:44px;padding:0 15px;font-size:14px;color:#dbe4ef}
+.donde button:first-child{border-radius:22px 0 0 22px;border-right:0}.donde button:last-child{border-radius:0 22px 22px 0}
+.donde button[aria-pressed=true]{background:rgba(255,255,255,.8);color:var(--fondo);font-weight:600}
+.sin-tv #enTV:after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5484d;margin-left:7px;vertical-align:middle}
+.controles .mic{position:relative;width:76px;height:76px;border-radius:50%;background:rgba(47,107,255,.6);border-color:rgba(255,255,255,.4);flex:none;box-shadow:0 0 0 calc(var(--n,0)*26px) rgba(47,107,255,.35)}
+.mic svg{width:34px;height:34px;display:block;margin:auto}
 .mic .parar{display:none}
-.escuchando .mic{background:#fff;color:var(--azul)}
+.escuchando .controles .mic{background:rgba(255,255,255,.88);color:var(--azul)}
 .escuchando .mic .parar,.respondiendo .mic .parar{display:block}.escuchando .mic .voz,.respondiendo .mic .voz{display:none}
-.pensando .mic{background:var(--panel)}
-.pensando .mic:after{content:"";position:absolute;top:-6px;left:-6px;right:-6px;bottom:-6px;border-radius:50%;border:5px solid transparent;border-top-color:#fff;animation:girar 1s linear infinite}
-#ayuda{font-size:19px;color:var(--suave);min-height:28px}
-.ideas{display:flex;flex-wrap:wrap;justify-content:center;margin-top:24px}
-.ideas button{border:1px solid var(--linea);background:none;border-radius:12px;padding:12px 16px;margin:5px;font-size:17px;min-height:46px}
-.caja ol{margin:0 0 20px;padding-left:24px;font-size:18px;line-height:1.55;color:#223}.caja li{margin-bottom:6px}
-.sin-tv #enTV:after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5484d;margin-left:8px;vertical-align:middle}
-.con-charla #titulo{display:none}.con-charla .mic{width:120px;height:120px;margin:26px 0 14px}.con-charla .mic svg{width:52px;height:52px}
-.pie{position:absolute;right:16px;bottom:10px;font-size:13px;color:var(--suave);z-index:3}
+.pensando .controles .mic{background:rgba(10,30,66,.6)}
+.pensando .mic:after{content:"";position:absolute;top:-5px;left:-5px;right:-5px;bottom:-5px;border-radius:50%;border:4px solid transparent;border-top-color:#fff;animation:girar 1s linear infinite}
+.pie{position:absolute;right:20px;top:calc(18px + env(safe-area-inset-top));font-size:11px;color:var(--suave);opacity:.7;z-index:3}
 .capa{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,10,28,.82);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
 .caja{background:#fff;color:#011230;border-radius:20px;padding:30px;width:100%;max-width:460px}
 .caja h2{font-size:26px;font-weight:600}.caja p{margin:10px 0 18px;line-height:1.45;font-size:17px;color:#3d4d5c}
 .caja input{width:100%;font-size:34px;letter-spacing:.25em;text-align:center;padding:12px;border:2px solid #b9c3cb;border-radius:12px;color:#011230;background:#fff}
 .caja .err{color:#b3261e;min-height:24px;margin:8px 0;font-size:16px}
 .caja .fila{display:flex;justify-content:flex-end}.caja .fila button{border:0;border-radius:12px;padding:14px 22px;margin-left:10px;background:#e9edf0;font-size:17px}.caja .fila .si{background:var(--azul);color:#fff}
-@media (orientation:portrait){
- .foto{width:100%;bottom:auto;height:46%}
- .foto:after{top:auto;left:0;width:auto;height:35%;background:linear-gradient(rgba(2,16,42,0),#02102a)}
- .barra{margin-left:0;padding-left:0}
- .lado{margin-left:0;padding:0;margin-top:40vh;justify-content:flex-start}
- #resp{max-height:22vh}.mic{margin:22px 0 14px;width:140px;height:140px}
-}
-@media (max-width:600px){.app{padding:14px 16px}.barra>img{height:24px}#inicio{height:46px;font-size:15px;padding:0 12px 0 10px}.donde button{padding:8px 12px;font-size:15px;min-height:38px}#titulo{font-size:25px}#resp{font-size:20px}.mic{width:112px;height:112px}.ideas{margin-top:10px}.ideas button{font-size:15px;padding:9px 12px;margin:3px}}
+.caja ol{margin:0 0 20px;padding-left:24px;font-size:18px;line-height:1.55;color:#223}.caja li{margin-bottom:6px}
+@media (max-width:600px){.app{padding-left:12px;padding-right:12px}#resp{font-size:17px}#inicio,.donde button{font-size:13px}#inicio{padding:0 12px 0 9px}.donde button{padding:0 11px}.controles .mic{width:68px;height:68px}}
 </style></head>
 <body><div class="foto" id="foto" role="img" aria-label="Contador virtual de CONTAX"></div>
+<img class="logo" src="img/contax-horizontal-blanco.svg" alt="CONTAX">
 <main class="app" id="app">
- <div class="barra"><img src="img/contax-horizontal-blanco.svg" alt="CONTAX">
-  <div class="der"><button id="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Inicio</button><div class="donde" role="group" aria-label="Dónde responder"><button id="enTablet" aria-pressed="true">Tablet</button><button id="enTV" aria-pressed="false">TV</button></div></div></div>
- <div class="lado">
-  <h1 id="titulo">Hola, soy tu contador virtual. ¿Qué quieres saber?</h1>
-  <div id="charla" aria-live="polite"><p id="preg"></p><p id="resp"></p></div>
+ <div id="charla" aria-live="polite"><p id="preg"></p><p id="resp"></p></div>
+ <p id="ayuda">Toca el botón y habla</p>
+ <div class="controles"><div><button id="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Inicio</button></div>
   <button class="mic" id="mic" aria-label="Hablar">
    <svg class="voz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg>
    <svg class="parar" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg></button>
-  <p id="ayuda">Toca el botón y habla</p>
-  <div class="ideas" id="ideas"><button>¿Cuánto cuestan los planes?</button><button>¿Cómo dejo mis facturas?</button><button>Quiero abrir mi NIT</button></div>
- </div>
+  <div><div class="donde" role="group" aria-label="Dónde responder"><button id="enTablet" aria-pressed="true">Tablet</button><button id="enTV" aria-pressed="false">TV</button></div></div></div>
 </main>
 <div class="pie" id="pie"></div>
 <div class="capa" id="capa" hidden><form class="caja" id="caja"><h2>Conectar con la TV</h2><p>Abre la página de la TV y escribe aquí el código de 6 números que aparece en su pantalla.</p>
@@ -72,7 +59,7 @@
  <div class="fila"><button type="button" id="no">Cancelar</button><button class="si">Conectar</button></div></form></div>
 <div class="capa" id="capaMic" hidden><div class="caja" role="dialog" aria-labelledby="tMic"><h2 id="tMic">Activa el micrófono</h2><p id="pMic"></p><ol id="lMic"></ol>
  <div class="fila"><button type="button" id="micNo">Cerrar</button><button type="button" class="si" id="micSi">Volver a intentar</button></div></div></div>
-<script src="config.js?v=0.2.1"></script><script src="conocimiento.js?v=0.2.1"></script><script src="js/personaje.js?v=0.2.1"></script><script src="js/voz.js?v=0.2.1"></script><script src="js/microfono.js?v=0.2.1"></script><script src="js/nube.js?v=0.2.1"></script>
+<script src="config.js?v=0.3"></script><script src="conocimiento.js?v=0.3"></script><script src="js/personaje.js?v=0.3"></script><script src="js/voz.js?v=0.3"></script><script src="js/microfono.js?v=0.3"></script><script src="js/nube.js?v=0.3"></script>
 <script>
 (function(){
  var C=window.CONFIG,N=window.NUBE,$=function(i){return document.getElementById(i)},app=$('app');
@@ -82,7 +69,7 @@
  $('pie').textContent='v'+C.version;
  var AYUDA={espera:'Toca el botón y habla',permiso:'Permite el uso del micrófono',escuchando:'Te escucho… toca el botón cuando termines',pensando:'Buscando tu respuesta…',respondiendo:'Toca el botón para detener'};
  function poner(e,ayuda){estado=e;var charla=$('resp').textContent||$('preg').textContent;app.className='app '+e+(charla?' con-charla':'')+(e==='espera'&&!charla?' en-inicio':'')+(sinTV()?' sin-tv':'');
-  if(e==='respondiendo')PERSONAJE.poner('habla');else if(e!=='espera'||charla)PERSONAJE.poner('atento');else if(!ayuda)PERSONAJE.poner('espera');$('ayuda').textContent=ayuda||AYUDA[e];$('ideas').hidden=e!=='espera'||!!$('resp').textContent;
+  PERSONAJE.poner(e==='respondiendo'?'habla':'espera');$('ayuda').textContent=ayuda||AYUDA[e];
   $('mic').setAttribute('aria-label',e==='espera'?'Hablar':'Detener');clearTimeout(borrar);if(e==='espera')borrar=setTimeout(limpiar,C.olvidar*1000)}
  function sinTV(){return donde==='tv'&&!(tv&&tv.conectada)}
  function mostrar(p,r){$('preg').textContent=p?'“'+p+'”':'';$('resp').textContent=r||'';$('resp').scrollTop=0}
@@ -94,7 +81,7 @@
   var usaTV=donde==='tv'&&tv&&tv.conectada;
   aTV('respuesta',x);
   if(usaTV&&tv.voz){limite=setTimeout(terminar,8000+x.respuesta.length*140);return}
-  VOZ.decir(x.respuesta,function(){terminar()});
+  VOZ.decir(x.respuesta,function(){$('resp').textContent=x.respuesta;terminar()},function(f){$('resp').textContent=f});
  }
  function falla(e){console.error(e);var m=String(e&&e.message||e);
   var t=!navigator.onLine?'No hay internet en este momento. Revisa el Wi-Fi e intenta otra vez.':m==='sin-ia'?'La inteligencia artificial todavía no está activada.':/429|quota|RESOURCE_EXHAUSTED/i.test(m)?'Hay muchas consultas en este momento. Espera un minuto e intenta otra vez.':'No pude responder ahora. Intenta otra vez o escríbenos al WhatsApp 690-21969.';
@@ -106,7 +93,7 @@
   if(estado==='escuchando'){MICROFONO.terminar();return}
   if(estado==='permiso')return;
   if(estado==='pensando'){id='';poner('espera');aTV('espera');return}
-  if(estado==='respondiendo'){VOZ.callar();terminar();aTV('espera');return}
+  if(estado==='respondiendo'){VOZ.callar();if(historial.length&&$('preg').textContent)$('resp').textContent=historial[historial.length-1].respuesta;terminar();aTV('espera');return}
   nuevo();var mio=id;mostrar('','');poner('permiso');
   MICROFONO.empezar({max:C.maxGrabacion,silencio:C.silencio,
    grabando:function(){if(mio!==id){MICROFONO.cancelar();return}poner('escuchando');aTV('escuchando')},
@@ -114,7 +101,6 @@
    listo:function(a){if(mio!==id)return;$('mic').style.setProperty('--n',0);if(a)consultar({audio:a});else{poner('espera','No te escuché. Toca el botón y habla más cerca.');aTV('espera')}},
    error:function(e){console.error(e);if(mio!==id)return;limpiar();if(/NotAllowed|Permission|Security/i.test(e.name+e.message))ayudaMic();else poner('espera','No se encontró un micrófono en este equipo.')}})
  };
- Array.prototype.forEach.call($('ideas').children,function(b){b.onclick=function(){if(estado!=='espera')return;nuevo();mostrar(b.textContent,'');consultar({texto:b.textContent})}});
  $('inicio').onclick=limpiar;
  /* Micrófono bloqueado: una página web no puede abrir los Ajustes del iPad, así que se explica cómo hacerlo */
  function ayudaMic(){
