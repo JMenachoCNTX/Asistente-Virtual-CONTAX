@@ -4,7 +4,7 @@
 window.PERSONAJE = (function () {
   var caja, actual = null, parado = false, quiere = 'espera', clips = {}, turno = 0;
   ['espera', 'levanta', 'habla'].forEach(function (n) {
-    clips[n] = 'video/' + n + '.mp4?v=0.2';
+    clips[n] = 'video/' + n + '.mp4?v=0.2.1';
     /* Se descargan completos al inicio para que no se corten */
     if (window.fetch) fetch(clips[n]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { clips[n] = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); }).catch(function () {});
   });

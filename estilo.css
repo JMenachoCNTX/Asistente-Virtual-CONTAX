@@ -1,11 +1,11 @@
-:root{--fondo:#232c38;--panel:#36424f;--linea:#5a6a7a;--texto:#fff;--suave:#c3ced9;--azul:#2f6bff;--letra:"Century Gothic","Jost",sans-serif}
+:root{--fondo:#02102a;--panel:#12284d;--linea:#34507c;--texto:#fff;--suave:#b7c6d9;--azul:#2f6bff;--letra:"Century Gothic","Jost",sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--fondo);color:var(--texto);font-family:var(--letra);overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 [hidden]{display:none!important}
-.foto{position:absolute;overflow:hidden;background:var(--fondo) url(img/contador-sentado.jpg) left top/cover no-repeat}
-.foto video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .4s}
+.foto{position:absolute;overflow:hidden;background:var(--fondo) url(img/contador-sentado.jpg) center top/cover no-repeat}
+.foto video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .4s}
 .foto video.listo{opacity:1}
-.foto:after{content:"";position:absolute;top:0;right:0;bottom:0;width:26%;background:linear-gradient(to right,rgba(35,44,56,0),#232c38)}
+.foto:after{content:"";position:absolute;top:0;right:0;bottom:0;width:18%;background:linear-gradient(to right,rgba(2,16,42,0),#02102a)}
 @keyframes girar{to{transform:rotate(360deg)}}

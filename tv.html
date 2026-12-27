@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Asistente Virtual CONTAX · TV</title><link rel="icon" href="img/icono-app-principal-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css?v=0.2">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css?v=0.2.1">
 <style>
-.foto{left:0;bottom:0;top:0;width:44vw}
+.foto{left:0;bottom:0;top:0;width:38vw}
 .logo{position:absolute;top:6vh;right:5vw;height:6vh}
-.texto{position:absolute;left:46vw;right:5vw;top:15vh;bottom:12vh;display:flex;flex-direction:column;justify-content:center}
+.texto{position:absolute;left:43vw;right:5vw;top:15vh;bottom:12vh;display:flex;flex-direction:column;justify-content:center}
 #estado{font-size:2vw;color:var(--suave);margin-bottom:2vh}
 #grande{font-size:3.1vw;line-height:1.32;font-weight:500}
 #grande.largo{font-size:2.35vw}#grande.muylargo{font-size:1.8vw}
@@ -22,7 +22,7 @@
 <main class="texto"><div id="estado"></div><div id="grande" aria-live="polite"></div><div class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></main>
 <div class="pie"><span id="red"></span> · v<span id="ver"></span> · Código<b id="cod"></b></div>
 <div class="inicio" id="inicio"><p>Escribe este código en la tablet, en el botón “TV”</p><p class="cod" id="cod2"></p><button id="ok">Presiona OK para empezar</button></div>
-<script src="config.js?v=0.2"></script><script src="js/personaje.js?v=0.2"></script><script src="js/voz.js?v=0.2"></script><script src="js/nube.js?v=0.2"></script>
+<script src="config.js?v=0.2.1"></script><script src="js/personaje.js?v=0.2.1"></script><script src="js/voz.js?v=0.2.1"></script><script src="js/nube.js?v=0.2.1"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)},N=window.NUBE,c=null,ultimo='',listo=false;
