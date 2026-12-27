@@ -1,16 +1,19 @@
 /* El contador virtual en video, a pantalla completa.
    espera: se levanta y se acerca, y vuelve a empezar solo (siempre en movimiento) · habla: de pie, mientras responde.
+   Cada uno tiene dos formas: vertical y ancha (-h, el contador entero sobre fondo azul para pantallas horizontales).
    Si el equipo no puede mostrar el video, queda la foto de fondo. */
 window.PERSONAJE = (function () {
-  var caja, actual = null, quiere = '', clips = {}, turno = 0;
-  ['espera', 'habla'].forEach(function (n) {
-    clips[n] = 'video/' + n + '.mp4?v=0.3';
+  var caja, actual = null, quiere = '', clips = {}, turno = 0, ancha = null;
+  function bajar(n) {
+    if (clips[n]) return;
+    clips[n] = 'video/' + n + '.mp4?v=0.5';
     /* Se descargan completos al inicio para que no se corten */
     if (window.fetch) fetch(clips[n]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { clips[n] = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); }).catch(function () {});
-  });
+  }
   function quitar(v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} if (v.parentNode) v.parentNode.removeChild(v); }
   function andar(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  function clip(n) {
+  function clip(que) {
+    var n = que + (ancha ? '-h' : ''); bajar(n);
     var mio = ++turno, v = document.createElement('video'), viejo = actual, hecho = false;
     v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.playsInline = true; v.loop = true; v.preload = 'auto';
     v.addEventListener('playing', function () {
@@ -25,7 +28,13 @@ window.PERSONAJE = (function () {
   function reintentar() { if (!caja || document.hidden) return; var v = actual || caja.querySelector('video'); if (v && v.paused) andar(v); }
   document.addEventListener('visibilitychange', reintentar); document.addEventListener('touchend', reintentar); setInterval(reintentar, 3000);
   return {
-    iniciar: function (el) { caja = el; quiere = 'espera'; clip('espera'); },
+    iniciar: function (el) { caja = el; quiere = 'espera'; this.medir(); window.addEventListener('resize', this.medir); },
+    /* Elige el video según la forma de la pantalla (también cuando se gira a mano) */
+    medir: function () {
+      if (!caja || !caja.clientHeight) return;
+      var a = caja.clientWidth > caja.clientHeight; if (a === ancha) return;
+      ancha = a; caja.classList.toggle('ancha', a); bajar('espera' + (a ? '-h' : '')); bajar('habla' + (a ? '-h' : '')); clip(quiere);
+    },
     poner: function (que) { if (!caja || que === quiere) return; quiere = que; clip(que); }
   };
 })();

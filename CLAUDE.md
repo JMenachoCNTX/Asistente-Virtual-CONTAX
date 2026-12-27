@@ -9,6 +9,7 @@ Terminal de consultas por voz: la persona toca el micrófono en la tablet (iPad 
 - `conocimiento.js` — lo que sabe el asistente (información pública de contaxbolivia.com). Aquí se le enseña.
 - `js/microfono.js` (graba y corta con el silencio), `js/voz.js` (lee en voz alta).
 - `js/personaje.js` y `video/` — el contador en video: `espera` (se levanta y se acerca, en bucle continuo) y `habla` (de pie, mientras responde). A pantalla completa; controles pequeños abajo. Salen de un solo video de 5 s hecho por Jhonny con la app Vibes. Al cambiarlos, subir el `?v=` dentro de `personaje.js`.
+- Los videos `-h` son la versión ancha (1664×768, el contador entero sobre fondo azul con bordes difuminados) para pantallas horizontales; `personaje.js` elige según la forma de la pantalla. En la tablet, el botón de orientación cambia entre automática, horizontal y vertical.
 - `src/nube.js` — Firebase (IA y enlace con la TV). Se compila a `js/nube.js` con `npm install` y `npm run compilar`. No editar `js/nube.js`.
 - `reglas-base-de-datos.json` — copia de las reglas de Realtime Database.
 
