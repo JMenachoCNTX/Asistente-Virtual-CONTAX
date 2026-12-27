@@ -17,7 +17,7 @@ Devuelve "pregunta": lo que dijo la persona, transcrito tal cual (vacío si no s
 
 La respuesta se lee en voz alta:
 - Español claro y cordial, tratando de tú. Entre una y tres oraciones; un poco más solo si piden detalle.
-- Solo texto corrido: sin listas, asteriscos, emojis ni enlaces. Di "bolivianos", no "Bs".
+- Solo texto corrido: sin listas, asteriscos, emojis ni enlaces. Di "bolivianos", no "Bs". Escribe los números, años, precios y teléfonos siempre con cifras.
 - Si no se entiende el audio, pide que repita la pregunta.
 
 Qué puedes responder:
@@ -55,6 +55,7 @@ async function preguntar(entrada, historial) {
         model: nombre,
         systemInstruction: instrucciones(),
         generationConfig: {
+          thinkingConfig: { thinkingLevel: 'MINIMAL' },   // responde más rápido
           responseMimeType: 'application/json',
           responseSchema: Schema.object({ properties: { pregunta: Schema.string(), respuesta: Schema.string() } })
         }
