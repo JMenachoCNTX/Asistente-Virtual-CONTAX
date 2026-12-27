@@ -4,9 +4,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Asistente CONTAX">
 <meta name="theme-color" content="#02102a"><meta name="robots" content="noindex">
 <title>Asistente Virtual CONTAX</title>
+<script>
+/* Un solo link: si es una TV (Android o Linux sin pantalla táctil) abre la pantalla de la TV. Para forzar la tablet: ?tablet */
+(function(){var n=navigator,u=n.userAgent,toque=n.maxTouchPoints>0||'ontouchstart' in window;
+ if(/[?&]tablet/.test(location.search)||/iPad|iPhone|Macintosh|Windows/.test(u))return;
+ if(/\bTV\b|SmartTV|GoogleTV|BRAVIA|AFT[A-Z]|CrKey|Tizen|Web0S|BrowseHere/i.test(u)||(!toque&&/Android|Linux/.test(u)))location.replace('tv.html')})();
+</script>
 <link rel="apple-touch-icon" href="img/icono-app-principal-180.png"><link rel="icon" href="img/icono-app-principal-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=0.3">
+<link rel="stylesheet" href="estilo.css?v=0.3.1">
 <style>
 .logo{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));left:20px;height:24px;opacity:.75}
 .app{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(14px + env(safe-area-inset-bottom));text-align:center}
@@ -59,7 +65,7 @@
  <div class="fila"><button type="button" id="no">Cancelar</button><button class="si">Conectar</button></div></form></div>
 <div class="capa" id="capaMic" hidden><div class="caja" role="dialog" aria-labelledby="tMic"><h2 id="tMic">Activa el micrófono</h2><p id="pMic"></p><ol id="lMic"></ol>
  <div class="fila"><button type="button" id="micNo">Cerrar</button><button type="button" class="si" id="micSi">Volver a intentar</button></div></div></div>
-<script src="config.js?v=0.3"></script><script src="conocimiento.js?v=0.3"></script><script src="js/personaje.js?v=0.3"></script><script src="js/voz.js?v=0.3"></script><script src="js/microfono.js?v=0.3"></script><script src="js/nube.js?v=0.3"></script>
+<script src="config.js?v=0.3.1"></script><script src="conocimiento.js?v=0.3.1"></script><script src="js/personaje.js?v=0.3.1"></script><script src="js/voz.js?v=0.3.1"></script><script src="js/microfono.js?v=0.3.1"></script><script src="js/nube.js?v=0.3.1"></script>
 <script>
 (function(){
  var C=window.CONFIG,N=window.NUBE,$=function(i){return document.getElementById(i)},app=$('app');

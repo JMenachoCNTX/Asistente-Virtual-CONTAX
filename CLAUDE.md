@@ -4,7 +4,7 @@
 Terminal de consultas por voz: la persona toca el micrófono en la tablet (iPad Air 2, iPadOS 15.8), habla y la IA responde en voz alta en la tablet o en la TV Android. Solo consultas generales; no ve datos de clientes.
 
 ## Archivos
-- `index.html` — tablet. `tv.html` — TV. `estilo.css` — colores comunes.
+- `index.html` — tablet; si detecta una TV (Android/Linux sin pantalla táctil) pasa sola a `tv.html`. `?tablet` lo evita. `estilo.css` — colores comunes.
 - `config.js` — versión, Firebase, clave de sitio reCAPTCHA y modelos de IA.
 - `conocimiento.js` — lo que sabe el asistente (información pública de contaxbolivia.com). Aquí se le enseña.
 - `js/microfono.js` (graba y corta con el silencio), `js/voz.js` (lee en voz alta).
