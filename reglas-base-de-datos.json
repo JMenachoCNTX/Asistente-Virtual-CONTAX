@@ -4,9 +4,9 @@
     ".write": false,
     "salas": {
       "$codigo": {
-        ".read": "$codigo.matches(/^[0-9]{6}$/)",
+        ".read": "$codigo.length === 6 && $codigo.matches(/^[0-9]+$/)",
         "mensaje": {
-          ".write": "$codigo.matches(/^[0-9]{6}$/)",
+          ".write": "$codigo.length === 6 && $codigo.matches(/^[0-9]+$/)",
           ".validate": "newData.hasChildren(['id','estado','ts'])",
           "id": { ".validate": "newData.isString() && newData.val().length <= 40" },
           "estado": { ".validate": "newData.isString() && newData.val().matches(/^(espera|escuchando|pensando|respuesta)$/)" },
@@ -16,7 +16,7 @@
           "$otro": { ".validate": false }
         },
         "tv": {
-          ".write": "$codigo.matches(/^[0-9]{6}$/)",
+          ".write": "$codigo.length === 6 && $codigo.matches(/^[0-9]+$/)",
           "conectada": { ".validate": "newData.isBoolean()" },
           "voz": { ".validate": "newData.isBoolean()" },
           "termino": { ".validate": "newData.isString() && newData.val().length <= 40" },

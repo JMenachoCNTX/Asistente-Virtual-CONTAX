@@ -12,7 +12,7 @@ window.CONFIG = {
     messagingSenderId: '404207460179',
     appId: '1:404207460179:web:8718d13b992632af7c8ba6'
   },
-  recaptcha: '',                       // clave de sitio (pública) de App Check
+  recaptcha: '6LcUblIuAAAAAHJKNyvn-oJGSQXfjZ9estY_DNrx',                       // clave de sitio (pública) de App Check
   modelos: ['gemini-3.5-flash-lite', 'gemini-3.8-flash'],  // si falla el primero, usa el segundo
   maxGrabacion: 25,                    // segundos máximos de grabación
   silencio: 1.8,                       // segundos de silencio para terminar solo
