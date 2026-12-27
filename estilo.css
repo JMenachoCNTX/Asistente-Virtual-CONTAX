@@ -1,0 +1,8 @@
+:root{--fondo:#001638;--panel:#0b2550;--linea:#2a4673;--texto:#fff;--suave:#b4c3d6;--azul:#2f6bff;--letra:"Century Gothic","Jost",sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--fondo);color:var(--texto);font-family:var(--letra);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+[hidden]{display:none!important}
+.foto{position:absolute;background:url(img/contax-foto-brazos-noche.jpg) center bottom/contain no-repeat}
+@keyframes girar{to{transform:rotate(360deg)}}

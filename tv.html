@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Asistente Virtual CONTAX · TV</title><link rel="icon" href="img/icono-app-principal-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css?v=0.1">
+<style>
+.foto{left:3vw;bottom:0;top:5vh;width:40vw}
+.logo{position:absolute;top:6vh;right:5vw;height:6vh}
+.texto{position:absolute;left:46vw;right:5vw;top:15vh;bottom:12vh;display:flex;flex-direction:column;justify-content:center}
+#estado{font-size:2vw;color:var(--suave);margin-bottom:2vh}
+#grande{font-size:3.1vw;line-height:1.32;font-weight:500}
+#grande.largo{font-size:2.35vw}#grande.muylargo{font-size:1.8vw}
+.ondas{display:flex;align-items:center;height:7vh;margin-top:4vh;visibility:hidden}.ondas i{width:.7vw;height:20%;background:var(--azul);border-radius:1vw;margin-right:.6vw}
+.activo .ondas{visibility:visible}.activo .ondas i{animation:onda .9s ease-in-out infinite alternate}
+.ondas i:nth-child(2n){animation-delay:-.35s!important}.ondas i:nth-child(3n){animation-delay:-.6s!important}
+@keyframes onda{from{height:14%}to{height:100%}}
+.pie{position:absolute;right:5vw;bottom:5vh;font-size:1.3vw;color:var(--suave)}.pie b{color:#fff;font-size:1.9vw;letter-spacing:.12em;margin-left:.5vw}
+.inicio{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--fondo);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5}
+.inicio p{font-size:2.2vw;color:var(--suave);margin-bottom:4vh}.inicio .cod{font-size:9vw;font-weight:600;letter-spacing:.12em;color:#fff;margin:0 0 5vh}
+.inicio button{border:0;background:var(--azul);border-radius:1.2vw;padding:2.4vh 4vw;font-size:2.2vw}.inicio button:focus{outline:.5vw solid #fff}
+</style></head><body id="cuerpo">
+<div class="foto" role="img" aria-label="Contador virtual de CONTAX"></div><img class="logo" src="img/contax-horizontal-blanco.svg" alt="CONTAX">
+<main class="texto"><div id="estado"></div><div id="grande" aria-live="polite"></div><div class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></main>
+<div class="pie"><span id="red"></span> · v<span id="ver"></span> · Código<b id="cod"></b></div>
+<div class="inicio" id="inicio"><p>Escribe este código en la tablet, en “En la TV”</p><p class="cod" id="cod2"></p><button id="ok">Presiona OK para empezar</button></div>
+<script src="config.js?v=0.1"></script><script src="js/voz.js?v=0.1"></script><script src="js/nube.js?v=0.1"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},N=window.NUBE,c=null,ultimo='',listo=false;
+ try{c=localStorage.getItem('cx-tv')}catch(e){}
+ if(!/^\d{6}$/.test(c||'')){var a=new Uint32Array(1);crypto.getRandomValues(a);c=String(100000+a[0]%900000);try{localStorage.setItem('cx-tv',c)}catch(e){}}
+ $('cod').textContent=$('cod2').textContent=c;$('ver').textContent=CONFIG.version;
+ function ver(e,t,activo){$('estado').textContent=e;$('grande').textContent=t;$('grande').className=t.length>520?'muylargo':t.length>230?'largo':'';$('cuerpo').className=activo?'activo':''}
+ function espera(){ver('Contador virtual de CONTAX','Hola. Toca el botón de la tablet y hazme tu consulta.')}
+ function llega(m){
+  if(!listo)return;if(!m)return espera();
+  var clave=m.id+m.estado+m.ts;if(clave===ultimo)return;ultimo=clave;
+  if(m.estado!=='respuesta')VOZ.callar();
+  if(m.estado==='escuchando')ver('','Te escucho…',true);
+  else if(m.estado==='pensando')ver('','Un momento, estoy buscando tu respuesta…');
+  else if(m.estado==='respuesta'){ver(m.pregunta?'“'+m.pregunta+'”':'',m.respuesta||'',true);
+   var fin=function(){$('cuerpo').className='';N.avisarTV(c,{termino:m.id})};
+   if(VOZ.hay())VOZ.decir(m.respuesta||'',fin);else setTimeout(function(){$('cuerpo').className=''},4000+(m.respuesta||'').length*65)}
+  else espera();
+ }
+ N.conexion(function(s){$('red').textContent=s?'Conectada':'Sin conexión'});
+ $('ok').onclick=function(){VOZ.despertar();listo=true;$('inicio').hidden=true;espera();
+  var primero=true;N.oirMensaje(c,function(m){if(primero){primero=false;if(m)ultimo=m.id+m.estado+m.ts;return}llega(m)});
+  N.avisarTV(c,{voz:VOZ.hay()}).catch(function(){});
+  try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}};
+ setTimeout(function(){N.presentarTV(c,VOZ.hay())},1000);
+ $('ok').focus();document.addEventListener('keydown',function(e){if(!listo&&(e.key==='Enter'||e.keyCode===23)){e.preventDefault();$('ok').click()}});
+})();
+</script></body></html>

@@ -1,0 +1,23 @@
+# Asistente Virtual CONTAX
+
+## Para qué sirve
+Terminal de consultas por voz: la persona toca el micrófono en la tablet (iPad Air 2, iPadOS 15.8), habla y la IA responde en voz alta en la tablet o en la TV Android. Solo consultas generales; no ve datos de clientes.
+
+## Archivos
+- `index.html` — tablet. `tv.html` — TV. `estilo.css` — colores comunes.
+- `config.js` — versión, Firebase, clave de sitio reCAPTCHA y modelos de IA.
+- `conocimiento.js` — lo que sabe el asistente (información pública de contaxbolivia.com). Aquí se le enseña.
+- `js/microfono.js` (graba y corta con el silencio), `js/voz.js` (lee en voz alta).
+- `src/nube.js` — Firebase (IA y enlace con la TV). Se compila a `js/nube.js` con `npm install` y `npm run compilar`. No editar `js/nube.js`.
+- `reglas-base-de-datos.json` — copia de las reglas de Realtime Database.
+
+## Servicios
+- Firebase `asistente-virtual-contax` (cuenta info@contaxbolivia.com), plan gratis Spark. IA: Firebase AI Logic (Gemini Developer API), protegida con App Check.
+- Realtime Database: `salas/{código de 6 números}/mensaje` y `/tv`. Guarda solo el último mensaje.
+- Se publica con GitHub Pages, rama `main`.
+
+## Cuidados
+- **Repositorio PÚBLICO:** nunca subir claves privadas ni datos de clientes.
+- La versión gratis de Gemini puede usar lo que se consulta para mejorar los servicios de Google. No conectar datos de clientes así.
+- Al cambiar algo: subir `version` en `config.js` y el `?v=` de `index.html` y `tv.html`.
+- Compatibilidad: Safari 15 y navegadores viejos de TV.

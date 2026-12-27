@@ -1,0 +1,6 @@
+{
+  "name": "asistente-virtual-contax",
+  "private": true,
+  "scripts": { "compilar": "esbuild src/nube.js --bundle --minify --format=iife --target=safari14,chrome70 --outfile=js/nube.js" },
+  "devDependencies": { "esbuild": "0.25.0", "firebase": "13.5.0" }
+}
