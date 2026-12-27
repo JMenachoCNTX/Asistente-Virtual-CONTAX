@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Asistente Virtual CONTAX · TV</title><link rel="icon" href="img/icono-app-principal-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css?v=0.4">
+<title>Asistente Virtual CONTAX · TV</title>
+<script>if(location.protocol==='http:'&&/contaxbolivia\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
+<link rel="icon" href="img/icono-app-principal-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css?v=0.4.1">
 <style>
 /* --a y --b son el 1% del ancho y del alto de la pantalla YA girada; en vertical la letra se agranda (--l) */
 :root{--a:1vw;--b:1vh;--l:1}
@@ -31,7 +33,7 @@
 <main class="texto"><div id="estado"></div><div id="grande" aria-live="polite"></div></main>
 <div class="pie"><span id="red"></span> · v<span id="ver"></span> · Código<b id="cod"></b></div>
 <div class="inicio" id="inicio"><p>Escribe este código en la tablet, en el botón “TV”</p><p class="cod" id="cod2"></p><button id="ok">Presiona OK para empezar</button><button id="orienta"></button><p class="nota">Para volver a esta pantalla, presiona OK en el control.</p></div></div>
-<script src="config.js?v=0.4"></script><script src="js/personaje.js?v=0.4"></script><script src="js/voz.js?v=0.4"></script><script src="js/nube.js?v=0.4"></script>
+<script src="config.js?v=0.4.1"></script><script src="js/personaje.js?v=0.4.1"></script><script src="js/voz.js?v=0.4.1"></script><script src="js/nube.js?v=0.4.1"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)},N=window.NUBE,c=null,ultimo='',listo=false;
