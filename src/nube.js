@@ -55,11 +55,11 @@ async function preguntar(entrada, historial) {
         model: nombre,
         systemInstruction: instrucciones(),
         generationConfig: {
-          thinkingConfig: { thinkingLevel: 'MINIMAL' },   // responde más rápido
+          thinkingConfig: { thinkingLevel: /lite/.test(nombre) ? 'MINIMAL' : 'LOW' },   // responde más rápido; los Flash grandes no aceptan MINIMAL
           responseMimeType: 'application/json',
           responseSchema: Schema.object({ properties: { pregunta: Schema.string(), respuesta: Schema.string() } })
         }
-      }, { timeout: 25000 });
+      }, { timeout: 12000 });   // si tarda más, prueba con el siguiente
       const r = await modelo.generateContent({ contents });
       const j = JSON.parse(r.response.text());
       if (!j.respuesta) throw new Error('vacía');
