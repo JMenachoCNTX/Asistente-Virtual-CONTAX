@@ -28,6 +28,8 @@
       try { var C = window.AudioContext || window.webkitAudioContext; if (!ctx) ctx = new C(); if (ctx.state === 'suspended') ctx.resume(); } catch (e) { falla = 'ctx: ' + e.message; }
       try { if (!audio) { audio = new Audio(); audio.src = MUDO; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) { falla = 'audio: ' + e.message; }
     },
+    /* true si el navegador bloqueó el sonido hasta que alguien presione OK */
+    dormida: function () { return propia() && !!ctx && ctx.state !== 'running'; },
     forma: function (f) { if (f) { forma = f; try { localStorage.setItem('cx-forma', f); } catch (e) {} } return forma; },
     diagnostico: function () { return 'nativa:' + nativa.hay() + ' motor:' + (lista ? 'ok' : w ? 'cargando' : 'no') + ' ctx:' + (ctx ? ctx.state + '@' + ctx.currentTime.toFixed(1) : 'no') + ' forma:' + forma + (falla ? ' falla:' + falla : '') + ' ' + navigator.userAgent; },
     callar: function () { turno++; parar(); nativa.callar(); },

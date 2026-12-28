@@ -14,9 +14,9 @@
 </script>
 <link rel="apple-touch-icon" href="img/icono-app-principal-180.png"><link rel="icon" href="img/icono-app-principal-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=1.0">
+<link rel="stylesheet" href="estilo.css?v=1.1">
 <style>
-.logo{position:absolute;z-index:5;top:calc(18px + env(safe-area-inset-top));left:20px;height:24px;opacity:.75}
+.logo{position:absolute;z-index:5;top:calc(18px + env(safe-area-inset-top));left:20px;height:30px}
 .app{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(14px + env(safe-area-inset-bottom));text-align:center}
 #charla{display:none}.con-charla #charla{display:inline-block;max-width:820px;background:rgba(2,16,42,.5);border-radius:14px;padding:8px 18px}
 #preg{color:var(--suave);font-size:15px;margin-bottom:4px;text-shadow:0 1px 4px #02102a}
@@ -100,6 +100,9 @@
 .bloqueado #orienta,.bloqueado .donde,.bloqueado #candado,.bloqueado .pie{display:none}
 .logo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #pin{-webkit-text-security:disc}
+.teclas{display:flex;flex-wrap:wrap;margin:0 -5px 14px}.teclas>*{width:calc(33.333% - 10px);margin:5px;height:56px}.teclas button{border:0;border-radius:14px;background:#edf1f6;color:#011230;font-size:25px}.teclas button:active{background:#cfdbee}.teclas svg{width:27px;height:27px;display:block;margin:auto}
+.caja .fila #olvide{background:none;color:var(--azul);padding:14px 0;margin:0 auto 0 0;font-size:15px}
+@media (max-height:640px){.caja{padding:16px 20px}.caja h2{font-size:20px}.caja p{margin:4px 0 8px;font-size:14px}.caja input{font-size:24px;padding:4px}.teclas{margin-bottom:4px}.teclas>*{height:38px;margin:3px 5px}.caja .err{min-height:18px;margin:3px 0;font-size:14px}.caja .fila button{padding:9px 16px}}
 @media (max-height:700px){#mando .mic,.app #mando .mic{width:180px;height:180px}.modo-tv #ayuda{margin:10px 0 12px}.ideas{margin-top:6px}}
 @media (max-height:470px){#mando .mic,.app #mando .mic{width:120px;height:120px}.ideas{display:none}.modo-tv .app{padding-top:52px}.modo-tv .logo{height:26px;margin-left:-49px;top:14px}.acciones button{height:44px}.modo-tv #ayuda{font-size:17px;margin:4px 0}}
 @media (max-width:600px){#mando .mic,.app #mando .mic{width:220px;height:220px}.acciones button{min-width:0;padding:0 14px;font-size:15px;margin:4px}.modo-tv .logo{height:36px;margin-left:-67px;top:46px}.modo-tv .app{padding-top:96px}}
@@ -108,7 +111,7 @@
 @media (max-width:600px){.app{padding-left:12px;padding-right:12px}#resp{font-size:17px}#inicio,.donde button{font-size:13px}#inicio{padding:0 12px 0 9px}.donde button{padding:0 11px}.controles .mic{width:68px;height:68px}}
 </style></head>
 <body><div id="giro"><div class="foto" id="foto" role="img" aria-label="Contador virtual de CONTAX"></div>
-<img class="logo" src="img/contax-horizontal-blanco.svg" alt="CONTAX">
+<img class="logo" src="img/contax-horizontal-negativo.svg" alt="CONTAX">
 <div id="estadoTV"></div>
 <main class="app" id="app">
  <p id="saludo">Hola, soy tu contador virtual. ¿Qué quieres saber?</p>
@@ -125,15 +128,15 @@
 </main>
 <div class="pie"><span id="enlaceP"></span><span id="modoTxt"></span> · <span id="pie"></span></div>
 <div class="capa" id="capa" hidden><form class="caja" id="caja"><h2>Conectar con la TV</h2><p>Abre la página de la TV y escribe aquí el código de 6 números que aparece en su pantalla.</p>
- <input id="codigo" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Código de la TV"><div class="err" id="err" role="alert"></div>
+ <input id="codigo" maxlength="6" autocomplete="off" aria-label="Código de la TV"><div class="err" id="err" role="alert"></div><div id="tecCodigo"></div>
  <div class="fila"><button type="button" id="no">Cancelar</button><button class="si">Conectar</button></div></form></div>
 <div class="capa" id="capaPin" hidden><form class="caja" id="cajaPin"><h2 id="tPin"></h2><p id="pPin"></p>
- <input id="pin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-labelledby="tPin"><div class="err" id="errPin" role="alert"></div>
- <div class="fila"><button type="button" id="pinNo">Cancelar</button><button class="si" id="pinSi"></button></div></form></div>
+ <input id="pin" maxlength="4" autocomplete="off" aria-labelledby="tPin"><div class="err" id="errPin" role="alert"></div><div id="tecPin"></div>
+ <div class="fila"><button type="button" id="olvide">Olvidé el PIN</button><button type="button" id="pinNo">Cancelar</button><button class="si" id="pinSi"></button></div></form></div>
 <div class="capa" id="capaMic" hidden><div class="caja" role="dialog" aria-labelledby="tMic"><h2 id="tMic">Activa el micrófono</h2><p id="pMic"></p><ol id="lMic"></ol>
  <div class="fila"><button type="button" id="micNo">Cerrar</button><button type="button" class="si" id="micSi">Volver a intentar</button></div></div></div>
 </div>
-<script src="config.js?v=1.0"></script><script src="conocimiento.js?v=1.0"></script><script src="js/enlace.js?v=1.0"></script><script src="js/personaje.js?v=1.0"></script><script src="js/orbe.js?v=1.0"></script><script src="js/voz.js?v=1.0"></script><script src="js/microfono.js?v=1.0"></script><script src="js/nube.js?v=1.0"></script>
+<script src="config.js?v=1.1"></script><script src="conocimiento.js?v=1.1"></script><script src="js/enlace.js?v=1.1"></script><script src="js/personaje.js?v=1.1"></script><script src="js/teclado.js?v=1.1"></script><script src="js/orbe.js?v=1.1"></script><script src="js/voz.js?v=1.1"></script><script src="js/microfono.js?v=1.1"></script><script src="js/nube.js?v=1.1"></script>
 <script>
 (function(){
  var C=window.CONFIG,N=window.NUBE,$=function(i){return document.getElementById(i)},app=$('app');
@@ -189,7 +192,6 @@
  var MODOS=['auto','horizontal','vertical'],TEXTO={auto:'automática',horizontal:'horizontal',vertical:'vertical'},modo=leer('cx-orienta');if(MODOS.indexOf(modo)<0)modo='auto';
  function orientar(){
   var w=window.innerWidth,a=window.innerHeight,g=$('giro').style,gira=modo!=='auto'&&(modo==='horizontal')!==(w>a);
-  if(document.activeElement===$('codigo')&&!gira&&!g.width)return;
   g.cssText=gira?'right:auto;bottom:auto;width:'+a+'px;height:'+w+'px;top:50%;left:50%;-webkit-transform:translate(-50%,-50%) rotate(90deg);transform:translate(-50%,-50%) rotate(90deg)':'';
   g.setProperty('--alto',(gira?w:a)/100+'px');
   $('orienta').className=modo==='auto'?'':'fija';$('orienta').setAttribute('aria-label','Orientación '+TEXTO[modo]+'. Tocar para cambiar');PERSONAJE.medir()}
@@ -200,17 +202,22 @@
  var clave=leer('cx-pin')||'',cerrado=leer('cx-bloqueo')==='1'&&!!clave;
  function hash(p){var x=5381,s='contax'+p;for(var k=0;k<s.length;k++)x=(x*33^s.charCodeAt(k))>>>0;return String(x)}
  function bloquear(si){cerrado=si;guardar('cx-bloqueo',si?'1':'0');$('giro').classList.toggle('bloqueado',si)}
- function pedirPin(abrir){$('tPin').textContent=abrir?'Desbloquear opciones':'Bloquear opciones';$('pPin').textContent=abrir?'Escribe tu PIN de 4 números.':'Crea un PIN de 4 números. Para desbloquear, deja presionado el logo de CONTAX 2 segundos y escríbelo.';
-  $('pinSi').textContent=abrir?'Desbloquear':'Bloquear';$('pin').value='';$('errPin').textContent='';$('capaPin').hidden=false;$('pin').focus()}
- $('candado').onclick=function(){pedirPin(false)};$('pinNo').onclick=function(){$('capaPin').hidden=true};
- var fallos=0,espera=0;
- $('cajaPin').onsubmit=function(ev){ev.preventDefault();var p=$('pin').value.replace(/\D/g,'');if(p.length!==4){$('errPin').textContent='Son 4 números.';return}
-  if(!cerrado){clave=hash(p);guardar('cx-pin',clave);bloquear(true);$('capaPin').hidden=true;return}
-  if(Date.now()<espera){$('errPin').textContent='Espera unos segundos e intenta otra vez.';return}
-  if(hash(p)!==clave){$('pin').value='';if(++fallos>=5){fallos=0;espera=Date.now()+30000}$('errPin').textContent='PIN incorrecto.';return}
-  fallos=0;bloquear(false);$('capaPin').hidden=true};
- (function(){var l=document.querySelector('.logo'),r=null;function ini(){if(!cerrado)return;clearTimeout(r);r=setTimeout(function(){pedirPin(true)},2000)}function fin(){clearTimeout(r)}
+ /* Pasos: crear → repetir (bloquea) · abrir (PIN) · olvido (código de 6 números de la TV) → se crea uno nuevo */
+ var paso='',primera='',fallos=0,alto=0;
+ var PASOS={crear:['Crea un PIN','Escribe 4 números que recuerdes.','Seguir'],repetir:['Repite el PIN','Escríbelo otra vez para confirmar.','Bloquear'],
+  abrir:['Desbloquear opciones','Escribe el PIN de 4 números.','Desbloquear'],olvido:['Olvidé el PIN','En el control de la TV presiona OK y escribe aquí el código de 6 números que aparece en su pantalla.','Desbloquear']};
+ function pedirPin(p,err){paso=p;var x=PASOS[p];$('tPin').textContent=x[0];$('pPin').textContent=x[1];$('pinSi').textContent=x[2];$('pin').maxLength=p==='olvido'?6:4;$('pin').value='';$('errPin').textContent=err||'';$('olvide').hidden=p!=='abrir'||!codigo;$('capaPin').hidden=false}
+ TECLADO.poner($('pin'),$('tecPin'));TECLADO.poner($('codigo'),$('tecCodigo'));
+ $('candado').onclick=function(){pedirPin('crear')};$('olvide').onclick=function(){pedirPin('olvido')};$('pinNo').onclick=function(){$('capaPin').hidden=true};
+ $('cajaPin').onsubmit=function(ev){ev.preventDefault();var p=$('pin').value,n=$('pin').maxLength;if(p.length!==n){$('errPin').textContent='Son '+n+' números.';return}
+  if(paso==='crear'){primera=p;return pedirPin('repetir')}
+  if(paso==='repetir'){if(p!==primera)return pedirPin('crear','No coinciden. Empieza otra vez.');clave=hash(p);guardar('cx-pin',clave);bloquear(true);$('capaPin').hidden=true;return}
+  if(Date.now()<alto){$('errPin').textContent='Espera unos segundos e intenta otra vez.';return}
+  if(paso==='olvido'?p!==codigo:hash(p)!==clave){$('pin').value='';if(++fallos>=5){fallos=0;alto=Date.now()+30000}$('errPin').textContent=paso==='olvido'?'Ese no es el código de la TV.':'PIN incorrecto.';return}
+  fallos=0;bloquear(false);if(paso==='olvido'){clave='';guardar('cx-pin','')}$('capaPin').hidden=true};
+ (function(){var l=document.querySelector('.logo'),r=null;function ini(){if(!cerrado)return;clearTimeout(r);r=setTimeout(function(){pedirPin('abrir')},2000)}function fin(){clearTimeout(r)}
   l.draggable=false;l.addEventListener('touchstart',ini,{passive:true});l.addEventListener('mousedown',ini);['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){l.addEventListener(n,fin)});l.addEventListener('contextmenu',function(e){e.preventDefault()})})();
+ if(leer('cx-reinicio')!==C.reiniciarPin){if(leer('cx-reinicio')){clave='';cerrado=false;guardar('cx-pin','')}guardar('cx-reinicio',C.reiniciarPin)}
  bloquear(cerrado);
  /* Micrófono bloqueado: una página web no puede abrir los Ajustes del iPad, así que se explica cómo hacerlo */
  function ayudaMic(){
@@ -233,11 +240,13 @@
  function pintar(){$('enTablet').setAttribute('aria-pressed',donde==='tablet');$('enTV').setAttribute('aria-pressed',donde==='tv');var s=sinTV();vista();presencia();iconos();$('modoTxt').textContent=donde==='tv'?'Modo TV':'Modo tablet';app.classList.toggle('sin-tv',s);$('enTV').setAttribute('aria-label',s?'TV, sin conexión':'TV')}
  function seguirTV(){if(cortarTV)cortarTV();tv=null;if(!codigo)return;cortarTV=N.oirTV(codigo,function(d){tv=d;pintar();if(d&&d.termino&&d.termino===id)terminar()})}
  $('enTablet').onclick=function(){aTV('espera');donde='tablet';guardar('cx-donde',donde);pintar()};
- $('enTV').onclick=function(){if(donde==='tv'||!codigo){$('err').textContent='';$('codigo').value=codigo;$('capa').hidden=false;$('codigo').focus();return}donde='tv';guardar('cx-donde',donde);pintar()};
+ $('enTV').onclick=function(){if(donde==='tv'||!codigo){$('err').textContent='';$('codigo').value='';$('capa').hidden=false;return}donde='tv';guardar('cx-donde',donde);pintar()};
  $('no').onclick=function(){$('capa').hidden=true};
  $('caja').onsubmit=function(ev){ev.preventDefault();var c=$('codigo').value.replace(/\D/g,'');if(c.length!==6){$('err').textContent='El código tiene 6 números.';return}
   $('err').textContent='Buscando la TV…';var hecho=false,corte=N.oirTV(c,function(d){if(hecho||!d||!d.conectada)return;hecho=true;codigo=c;donde='tv';guardar('cx-codigo',c);guardar('cx-donde',donde);$('capa').hidden=true;seguirTV();pintar();setTimeout(function(){corte();aTV('espera')},0)});
   setTimeout(function(){if(!hecho){hecho=true;corte();$('err').textContent='No encontré esa TV. Revisa el código y que su página esté abierta.'}},7000)};
+ /* Se actualiza sola cuando nadie la está usando */
+ ACTUALIZAR.libre=function(){return estado==='espera'&&!$('resp').textContent&&$('capa').hidden&&$('capaPin').hidden&&$('capaMic').hidden};
  PERSONAJE.iniciar($('foto'));orientar();
  try{N.prepararIA()}catch(e){}
  if(donde==='tv')seguirTV();else if(codigo)seguirTV();

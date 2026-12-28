@@ -2,7 +2,7 @@
    Estos datos de Firebase son públicos por diseño (identifican el proyecto, no son contraseñas).
    NUNCA poner aquí claves de DeepSeek, Gemini ni datos de clientes: el repositorio es público. */
 window.CONFIG = {
-  version: '1.0',
+  version: '1.1',
   firebase: {
     apiKey: 'AIzaSyBpM9KykHm7H0zeMGCD7ub50bw9irpo-eA',
     authDomain: 'asistente-virtual-contax.firebaseapp.com',
@@ -16,5 +16,6 @@ window.CONFIG = {
   modelos: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'],  // si falla uno, usa el siguiente
   maxGrabacion: 25,                    // segundos máximos de grabación
   silencio: 1.8,                       // segundos de silencio para terminar solo
+  reiniciarPin: '1',                   // si alguien olvida el PIN: cambiar este número y subir la versión; borra el PIN de las tablets
   olvidar: 90                          // segundos sin uso para borrar la charla anterior
 };

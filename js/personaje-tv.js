@@ -8,7 +8,7 @@ window.PERSONAJE = (function () {
       caja = el;
       ['espera', 'habla'].forEach(function (n) {
         var i = document.createElement('img'); i.alt = ''; img[n] = i;
-        i.onload = function () { i.lista = true; ver(); }; i.src = 'anim/' + n + '.webp?v=0.7'; caja.appendChild(i);
+        i.onload = function () { i.lista = true; ver(); }; i.src = 'anim/' + n + '.webp?v=1.1'; caja.appendChild(i);
       });
       this.medir(); window.addEventListener('resize', this.medir);
     },

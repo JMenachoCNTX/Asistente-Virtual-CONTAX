@@ -26,11 +26,26 @@ window.ENLACE = (function () {
     }
   };
 })();
-/* Siempre la última versión: si el navegador guardó una vieja, recarga una vez */
+/* Siempre la última versión, sin que nadie toque nada: revisa al abrir, cada 5 minutos y al volver la conexión.
+   Recarga solo cuando la página dice que está desocupada (ACTUALIZAR.libre). */
+window.ACTUALIZAR = { libre: function () { return true; }, antes: function () {} };
 (function () {
-  if (!window.fetch || /[?&]u=/.test(location.search)) return;
-  fetch('config.js?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
-    var v = (/version: '([^']+)'/.exec(t) || [])[1];
-    if (v && v !== window.CONFIG.version) location.replace(location.pathname + '?u=' + v + (/[?&]tablet/.test(location.search) ? '&tablet' : ''));
-  }).catch(function () {});
+  if (!window.fetch) return;
+  var nueva = '', abierta = Date.now();
+  function aplicar() {
+    if (!nueva || document.hidden || !ACTUALIZAR.libre()) return;
+    /* ya se recargó por esta versión y sigue la vieja (aún se está publicando): esperar 10 minutos */
+    if (location.search.indexOf('u=' + nueva + '&') > 0 && Date.now() - abierta < 600000) return;
+    ACTUALIZAR.antes();
+    location.replace(location.pathname + '?u=' + nueva + '&t=' + Date.now() + (/[?&]tablet/.test(location.search) ? '&tablet' : ''));
+  }
+  function revisar() {
+    fetch('config.js?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var v = (/version: '([^']+)'/.exec(t) || [])[1];
+      nueva = v && v !== window.CONFIG.version ? v : ''; aplicar();
+    }).catch(function () {});
+  }
+  setTimeout(revisar, 500); setInterval(revisar, 300000); setInterval(aplicar, 5000);
+  window.addEventListener('online', revisar);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) revisar(); });
 })();
