@@ -14,7 +14,7 @@
 </script>
 <link rel="apple-touch-icon" href="img/icono-app-principal-180.png"><link rel="icon" href="img/icono-app-principal-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=0.6.4">
+<link rel="stylesheet" href="estilo.css?v=0.7">
 <style>
 .logo{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));left:20px;height:24px;opacity:.75}
 .app{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(14px + env(safe-area-inset-bottom));text-align:center}
@@ -64,6 +64,30 @@
 .ancha~.app #preg{font-size:17px;margin-bottom:10px}
 .ancha~.app #resp{font-size:24px;line-height:1.42;max-height:calc(var(--alto,1vh)*56)}
 .ancha~.app .controles{width:100%}
+/* Modo TV: la tablet es solo el control */
+#mando{display:none}
+.modo-tv .app{top:0;display:flex;flex-direction:column;padding-top:56px}
+.modo-tv #mando{display:flex;flex-direction:column;align-items:center;margin:auto 0;width:100%}
+.modo-tv #saludo,.modo-tv .controles #inicio,.modo-tv .app:not(.sin-tv) #charla{display:none}
+.modo-tv .sin-tv #charla{margin:0 auto}
+.modo-tv .controles{justify-content:space-between}
+.modo-tv #orienta{margin-left:0}
+#estadoTV{font-size:17px;color:var(--suave);margin-bottom:26px}
+#estadoTV:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#36c275;margin-right:9px}
+.sin-tv #estadoTV:before{background:#e5484d}
+#mando .mic{position:relative;width:176px;height:176px;border:0;border-radius:50%;background:var(--azul);flex:none;box-shadow:0 0 0 calc(var(--n,0)*46px) rgba(47,107,255,.32)}
+#mando .mic svg{width:76px;height:76px}
+.escuchando #mando .mic{background:#fff;color:var(--azul)}.pensando #mando .mic{background:var(--panel)}
+.modo-tv #ayuda{font-size:19px;margin:20px 0 26px}
+.acciones{display:flex;justify-content:center;flex-wrap:wrap}
+.acciones button{display:flex;align-items:center;justify-content:center;min-width:128px;height:58px;margin:6px;padding:0 20px;border:1px solid var(--linea);background:var(--panel);border-radius:16px;font-size:18px}
+.acciones button:disabled{opacity:.38}
+.acciones svg{width:23px;height:23px;margin-right:9px}
+.ideas{display:flex;justify-content:center;flex-wrap:wrap;margin-top:22px;max-width:760px}
+.ideas button{border:1px solid var(--linea);background:none;border-radius:22px;min-height:44px;padding:8px 17px;margin:5px;font-size:16px;color:#dbe4ef}
+@media (max-height:640px){#mando .mic{width:112px;height:112px}#mando .mic svg{width:50px;height:50px}#estadoTV{margin-bottom:12px}.modo-tv #ayuda{margin:10px 0}.ideas{margin-top:6px}.acciones button{height:48px}}
+@media (max-height:470px){.ideas{display:none}}
+@media (max-width:600px){.acciones button{min-width:0;padding:0 14px;font-size:16px;margin:4px}}
 @media (max-height:520px),(max-width:520px){.ancha~.app{padding-top:44px}.ancha~.app.en-inicio #saludo{font-size:22px}.ancha~.app #resp{font-size:18px;max-height:calc(var(--alto,1vh)*38)}.ancha~.app #preg{font-size:14px;margin-bottom:4px}}
 @media (max-width:600px){.app{padding-left:12px;padding-right:12px}#resp{font-size:17px}#inicio,.donde button{font-size:13px}#inicio{padding:0 12px 0 9px}.donde button{padding:0 11px}.controles .mic{width:68px;height:68px}}
 </style></head>
@@ -72,6 +96,9 @@
 <main class="app" id="app">
  <p id="saludo">Hola, soy tu contador virtual. ¿Qué quieres saber?</p>
  <div id="charla" aria-live="polite"><p id="preg"></p><p id="resp"></p></div>
+ <div id="mando"><p id="estadoTV"></p>
+  <div class="acciones" id="acciones"><button id="mInicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Inicio</button><button id="mAtras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Atrás</button><button id="mRepetir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>Repetir</button></div>
+  <div class="ideas" id="ideas"><button>¿Cuánto cuestan los planes?</button><button>¿Cómo dejo mis facturas?</button><button>¿Cómo abro mi NIT?</button><button>¿Qué servicios tienen?</button></div></div>
  <p id="ayuda">Toca el botón y habla</p>
  <div class="controles"><div><button id="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Inicio</button><button id="orienta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="8" width="10" height="13" rx="2"/><path d="M4 9a8 8 0 0 1 13-5.2M17.5 1v3.2h-3.2"/></svg></button></div>
   <button class="mic" id="mic" aria-label="Hablar">
@@ -86,21 +113,22 @@
 <div class="capa" id="capaMic" hidden><div class="caja" role="dialog" aria-labelledby="tMic"><h2 id="tMic">Activa el micrófono</h2><p id="pMic"></p><ol id="lMic"></ol>
  <div class="fila"><button type="button" id="micNo">Cerrar</button><button type="button" class="si" id="micSi">Volver a intentar</button></div></div></div>
 </div>
-<script src="config.js?v=0.6.4"></script><script src="conocimiento.js?v=0.6.4"></script><script src="js/personaje.js?v=0.6.4"></script><script src="js/voz.js?v=0.6.4"></script><script src="js/microfono.js?v=0.6.4"></script><script src="js/nube.js?v=0.6.4"></script>
+<script src="config.js?v=0.7"></script><script src="conocimiento.js?v=0.7"></script><script src="js/personaje.js?v=0.7"></script><script src="js/voz.js?v=0.7"></script><script src="js/microfono.js?v=0.7"></script><script src="js/nube.js?v=0.7"></script>
 <script>
 (function(){
  var C=window.CONFIG,N=window.NUBE,$=function(i){return document.getElementById(i)},app=$('app');
- var estado='espera',historial=[],id='',borrar=null,tv=null,cortarTV=null,limite=null;
+ var estado='espera',historial=[],vistas=[],pos=-1,id='',borrar=null,tv=null,cortarTV=null,limite=null;
  function leer(k){try{return localStorage.getItem(k)}catch(e){return null}} function guardar(k,v){try{localStorage.setItem(k,v)}catch(e){}}
  var donde=leer('cx-donde')==='tv'?'tv':'tablet',codigo=leer('cx-codigo')||'';
  $('pie').textContent='v'+C.version;
  var AYUDA={espera:'Toca el botón y habla',permiso:'Permite el uso del micrófono',escuchando:'Te escucho… toca el botón cuando termines',pensando:'Buscando tu respuesta…',respondiendo:'Toca el botón para detener'};
  function poner(e,ayuda){estado=e;var charla=$('resp').textContent||$('preg').textContent;app.className='app '+e+(charla?' con-charla':'')+(e==='espera'&&!charla?' en-inicio':'')+(sinTV()?' sin-tv':'');
   PERSONAJE.poner(e==='respondiendo'?'habla':'espera');$('ayuda').textContent=ayuda||AYUDA[e];
+  var libre=e==='espera'||e==='respondiendo';$('mAtras').disabled=!libre||pos<1;$('mRepetir').disabled=!libre||!vistas.length;Array.prototype.forEach.call($('ideas').children,function(b){b.disabled=!libre});
   $('mic').setAttribute('aria-label',e==='espera'?'Hablar':'Detener');clearTimeout(borrar);if(e==='espera')borrar=setTimeout(limpiar,C.olvidar*1000)}
  function sinTV(){return donde==='tv'&&!(tv&&tv.conectada)}
  function mostrar(p,r){$('preg').textContent=p?'“'+p+'”':'';$('resp').textContent=r||'';$('resp').scrollTop=0}
- function limpiar(){id='';historial=[];clearTimeout(limite);VOZ.callar();MICROFONO.cancelar();$('mic').style.setProperty('--n',0);mostrar('','');poner('espera');aTV('espera')}
+ function limpiar(){id='';historial=[];vistas=[];pos=-1;clearTimeout(limite);VOZ.callar();MICROFONO.cancelar();$('mic').style.setProperty('--n',0);mostrar('','');poner('espera');aTV('espera')}
  function aTV(e,x){if(donde!=='tv'||!codigo)return;var d={id:id||'inicio',estado:e};if(x){d.pregunta=x.pregunta.slice(0,600);d.respuesta=x.respuesta.slice(0,2000)}N.enviar(codigo,d).catch(function(z){console.warn('TV',z)})}
  function terminar(){clearTimeout(limite);if(estado==='respondiendo')poner('espera','Toca el botón para otra consulta')}
  function responder(x){
@@ -115,7 +143,7 @@
   var t=!navigator.onLine?'No hay internet en este momento. Revisa el Wi-Fi e intenta otra vez.':m==='sin-ia'?'La inteligencia artificial todavía no está activada.':/429|quota|RESOURCE_EXHAUSTED/i.test(m)?'Hay muchas consultas en este momento. Espera un minuto e intenta otra vez.':'No pude responder ahora. Intenta otra vez o escríbenos al WhatsApp 690-21969.';
   responder({pregunta:'',respuesta:t})}
  function consultar(ent){var mio=id;poner('pensando');aTV('pensando');
-  N.preguntar(ent,historial.slice(-4)).then(function(x){if(mio!==id||estado!=='pensando')return;if(x.pregunta)historial.push(x);responder(x)}).catch(function(e){if(mio===id&&estado==='pensando')falla(e)})}
+  N.preguntar(ent,historial.slice(-4)).then(function(x){if(mio!==id||estado!=='pensando')return;if(x.pregunta)historial.push(x);vistas.push(x);pos=vistas.length-1;responder(x)}).catch(function(e){if(mio===id&&estado==='pensando')falla(e)})}
  function nuevo(){VOZ.callar();clearTimeout(limite);id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);VOZ.despertar()}
  $('mic').onclick=function(){
   if(estado==='escuchando'){MICROFONO.terminar();return}
@@ -129,7 +157,13 @@
    listo:function(a){if(mio!==id)return;$('mic').style.setProperty('--n',0);if(a)consultar({audio:a});else{poner('espera','No te escuché. Toca el botón y habla más cerca.');aTV('espera')}},
    error:function(e){console.error(e);if(mio!==id)return;limpiar();if(/NotAllowed|Permission|Security/i.test(e.name+e.message))ayudaMic();else poner('espera','No se encontró un micrófono en este equipo.')}})
  };
- $('inicio').onclick=limpiar;
+ $('inicio').onclick=$('mInicio').onclick=limpiar;
+ function volver(n){if(n<0||n>=vistas.length)return;pos=n;nuevo();responder(vistas[n])}
+ $('mAtras').onclick=function(){volver(pos-1)};$('mRepetir').onclick=function(){volver(pos)};
+ Array.prototype.forEach.call($('ideas').children,function(b){b.onclick=function(){nuevo();mostrar(b.textContent,'');consultar({texto:b.textContent})}});
+ /* Modo TV: el micrófono pasa al centro, grande, y se apaga el video de la tablet */
+ function vista(){var tvs=donde==='tv',m=$('mic'),c=document.querySelector('.controles');if($('giro').classList.contains('modo-tv')===tvs)return;
+  $('giro').classList.toggle('modo-tv',tvs);if(tvs){$('mando').insertBefore(m,$('acciones'));$('mando').insertBefore($('ayuda'),$('acciones'))}else{c.insertBefore(m,c.lastElementChild);$('app').insertBefore($('ayuda'),c)}PERSONAJE.mostrar(!tvs)}
  /* Orientación: automática (sigue al equipo) o fija. La página se gira sola; no depende del candado del iPad */
  var MODOS=['auto','horizontal','vertical'],TEXTO={auto:'automática',horizontal:'horizontal',vertical:'vertical'},modo=leer('cx-orienta');if(MODOS.indexOf(modo)<0)modo='auto';
  function orientar(){
@@ -153,7 +187,7 @@
  $('micNo').onclick=function(){$('capaMic').hidden=true};
  $('micSi').onclick=function(){location.reload()};   /* al recargar, el iPad vuelve a pedir el permiso */
  /* Tablet o TV */
- function pintar(){$('enTablet').setAttribute('aria-pressed',donde==='tablet');$('enTV').setAttribute('aria-pressed',donde==='tv');var s=sinTV();app.classList.toggle('sin-tv',s);$('enTV').setAttribute('aria-label',s?'TV, sin conexión':'TV')}
+ function pintar(){$('enTablet').setAttribute('aria-pressed',donde==='tablet');$('enTV').setAttribute('aria-pressed',donde==='tv');var s=sinTV();vista();$('estadoTV').textContent=s?'La TV no está conectada':'Las respuestas salen en la TV';app.classList.toggle('sin-tv',s);$('enTV').setAttribute('aria-label',s?'TV, sin conexión':'TV')}
  function seguirTV(){if(cortarTV)cortarTV();tv=null;if(!codigo)return;cortarTV=N.oirTV(codigo,function(d){tv=d;pintar();if(d&&d.termino&&d.termino===id)terminar()})}
  $('enTablet').onclick=function(){aTV('espera');donde='tablet';guardar('cx-donde',donde);pintar()};
  $('enTV').onclick=function(){if(donde==='tv'||!codigo){$('err').textContent='';$('codigo').value=codigo;$('capa').hidden=false;$('codigo').focus();return}donde='tv';guardar('cx-donde',donde);pintar()};

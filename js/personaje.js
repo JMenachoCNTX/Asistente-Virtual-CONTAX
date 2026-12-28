@@ -3,7 +3,7 @@
    Cada uno tiene dos formas: vertical y ancha (-h, el contador entero a la izquierda sobre fondo azul para pantallas horizontales).
    Si el equipo no puede mostrar el video, queda la foto de fondo. */
 window.PERSONAJE = (function () {
-  var caja, actual = null, quiere = '', clips = {}, turno = 0, ancha = null;
+  var caja, actual = null, quiere = '', clips = {}, turno = 0, ancha = null, oculto = false;
   function bajar(n) {
     if (clips[n]) return;
     clips[n] = 'video/' + n + '.mp4?v=0.6';
@@ -25,16 +25,24 @@ window.PERSONAJE = (function () {
     v.src = clips[n]; caja.appendChild(v); andar(v);
   }
   /* Si el equipo lo pausa (ahorro de energía, cambio de app), vuelve a andar */
-  function reintentar() { if (!caja || document.hidden) return; var v = actual || caja.querySelector('video'); if (v && v.paused) andar(v); }
+  function reintentar() { if (!caja || oculto || document.hidden) return; var v = actual || caja.querySelector('video'); if (v && v.paused) andar(v); }
   document.addEventListener('visibilitychange', reintentar); document.addEventListener('touchend', reintentar); setInterval(reintentar, 3000);
   return {
     iniciar: function (el) { caja = el; quiere = 'espera'; this.medir(); window.addEventListener('resize', this.medir); },
     /* Elige el video según la forma de la pantalla (también cuando se gira a mano) */
     medir: function () {
-      if (!caja || !caja.clientHeight) return;
+      if (!caja || oculto || !caja.clientHeight) return;
       var a = caja.clientWidth > caja.clientHeight; if (a === ancha) return;
       ancha = a; caja.classList.toggle('ancha', a); bajar('espera' + (a ? '-h' : '')); bajar('habla' + (a ? '-h' : '')); clip(quiere);
     },
-    poner: function (que) { if (!caja || que === quiere) return; quiere = que; clip(que); }
+    /* En modo TV la tablet es solo el control: se apaga el video */
+    mostrar: function (si) {
+      if (!caja || oculto === !si) return;
+      oculto = !si; caja.hidden = !si;
+      if (si) { ancha = null; this.medir(); return; }
+      turno++; caja.classList.remove('ancha'); actual = null;
+      [].slice.call(caja.querySelectorAll('video')).forEach(quitar);
+    },
+    poner: function (que) { if (!caja || que === quiere) return; quiere = que; if (!oculto) clip(que); }
   };
 })();
