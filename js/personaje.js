@@ -1,12 +1,12 @@
 /* El contador virtual en video, a pantalla completa.
    espera: se levanta y se acerca, y vuelve a empezar solo (siempre en movimiento) · habla: de pie, mientras responde.
-   Cada uno tiene dos formas: vertical y ancha (-h, el contador entero sobre fondo azul para pantallas horizontales).
+   Cada uno tiene dos formas: vertical y ancha (-h, el contador entero a la izquierda sobre fondo azul para pantallas horizontales).
    Si el equipo no puede mostrar el video, queda la foto de fondo. */
 window.PERSONAJE = (function () {
   var caja, actual = null, quiere = '', clips = {}, turno = 0, ancha = null;
   function bajar(n) {
     if (clips[n]) return;
-    clips[n] = 'video/' + n + '.mp4?v=0.5';
+    clips[n] = 'video/' + n + '.mp4?v=0.6';
     /* Se descargan completos al inicio para que no se corten */
     if (window.fetch) fetch(clips[n]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { clips[n] = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); }).catch(function () {});
   }
