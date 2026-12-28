@@ -2,7 +2,7 @@
    Estos datos de Firebase son públicos por diseño (identifican el proyecto, no son contraseñas).
    NUNCA poner aquí claves de DeepSeek, Gemini ni datos de clientes: el repositorio es público. */
 window.CONFIG = {
-  version: '0.6.1',
+  version: '0.6.2',
   firebase: {
     apiKey: 'AIzaSyBpM9KykHm7H0zeMGCD7ub50bw9irpo-eA',
     authDomain: 'asistente-virtual-contax.firebaseapp.com',
@@ -13,7 +13,7 @@ window.CONFIG = {
     appId: '1:404207460179:web:8718d13b992632af7c8ba6'
   },
   recaptcha: '6LcUblIuAAAAAHJKNyvn-oJGSQXfjZ9estY_DNrx',                       // clave de sitio (pública) de App Check
-  modelos: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-flash-lite'],  // si falla uno, usa el siguiente
+  modelos: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'],  // si falla uno, usa el siguiente
   maxGrabacion: 25,                    // segundos máximos de grabación
   silencio: 1.8,                       // segundos de silencio para terminar solo
   olvidar: 90                          // segundos sin uso para borrar la charla anterior
