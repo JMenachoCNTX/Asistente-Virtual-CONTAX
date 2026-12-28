@@ -10,13 +10,13 @@ window.ENLACE = (function () {
   };
   function s(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>'; }
   return {
-    /* e: { internet, unidas (true/false/null = no aplica), sonido (true/false/null) } */
+    /* e: { otro ('tablet' o 'tv': muestra solo ese equipo y el check), internet, unidas (true/false/null = no aplica), sonido (true/false/null) } */
     pintar: function (el, e) {
       var h = '', t = [];
       if (!e.internet) { h = '<span class="en mal">' + s('red') + '</span>'; t.push('Sin internet'); }
       else {
         if (e.unidas !== null) {
-          h += '<span class="en ' + (e.unidas ? 'bien' : 'mal') + '">' + s('tv') + '<b>' + s(e.unidas ? 'si' : 'no') + '</b>' + s('tablet') + '</span>';
+          h += '<span class="en ' + (e.unidas ? 'bien' : 'mal') + '">' + (e.otro ? s(e.otro) : s('tv')) + '<b>' + s(e.unidas ? 'si' : 'no') + '</b>' + (e.otro ? '' : s('tablet')) + '</span>';
           t.push(e.unidas ? 'TV y tablet conectadas' : 'TV y tablet sin conectar');
         }
         if (e.sonido !== null) { h += '<span class="en ' + (e.sonido ? '' : 'mal') + '">' + s(e.sonido ? 'son' : 'nosn') + '</span>'; t.push(e.sonido ? 'Con sonido' : 'Sin sonido'); }
