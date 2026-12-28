@@ -46,6 +46,9 @@ window.VOZ = (function () {
     forma: function (f) { if (f) { forma = f; try { localStorage.setItem('cx-forma', f); } catch (e) {} } return forma; },
     diagnostico: function () { return 'voz:' + (ultima || 'bien') + ' ctx:' + (ctx ? ctx.state + '@' + ctx.currentTime.toFixed(1) : 'no') + ' forma:' + forma + ' ' + navigator.userAgent; },
     preparar: function (t) { pedir(t).catch(function () {}); },   /* modo TV: la tablet solo encarga el audio */
+    /* Lista de respuestas fuera de lo fijo, para revisarlas en audios.html */
+    anotar: function (x) { window.NUBE.pase().then(function (k) { return fetch(URL_ + '/extras', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Firebase-AppCheck': k }, body: JSON.stringify(x) }); }).catch(function (e) { console.warn('extras', e.message); }); },
+    extras: function () { return window.NUBE.pase().then(function (k) { return fetch(URL_ + '/extras', { headers: { 'X-Firebase-AppCheck': k } }); }).then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); }); },
     encargar: encargar, enlace: enlace,
     callar: function () { turno++; parar(); },
     /* Sin audio: espera lo que se tarda en leer y termina callado */

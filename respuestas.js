@@ -33,6 +33,7 @@ window.RESPUESTAS = (function () {
     facturas_fisicas: ['Cómo o dónde dejar, entregar o enviar sus facturas, buzón', 'Deja tus facturas físicas en nuestro buzón de la Avenida Alemana, séptimo anillo, a cualquier hora, en un sobre manila cerrado. También puedes enviarnos una foto por WhatsApp al 690-21969. Las electrónicas no hace falta enviarlas.'],
     facturas_validas: ['Qué facturas de compra sirven o le conviene pedir a un repartidor', 'Si eres repartidor, te sirven las facturas de combustible, mantenimiento del vehículo, equipo de protección, celular, internet, salud y refrigerio. No sirven las de servicios de tu casa, como luz, agua o gas.'],
     facturacion: ['Que CONTAX emita sus facturas, suscripción de facturación', 'Con la suscripción de facturación emitimos tus facturas del mes por {fact} bolivianos. Trabajamos con Yango, PedidosYa y otras plataformas. No incluye la declaración mensual.'],
+    formas_pago: ['Con qué se puede pagar, si aceptan tarjeta, efectivo o transferencia', 'Por el momento no aceptamos tarjetas. Los pagos se hacen con el código QR de nuestra Pasarela de pagos, y ahí mismo subes tu comprobante.'],
     pagar: ['Cómo o dónde pagar a CONTAX', 'Paga en nuestra Pasarela: escribe tu NIT, elige el servicio, el plan y el mes, paga con el QR y sube tu comprobante. El sistema lo verifica solo. Si necesitas el enlace, pídelo al WhatsApp 690-21969.'],
     balance_precio: ['Cuánto cuesta el balance o los estados financieros', '{balance}'],
     balance: ['Qué es el balance, quién debe presentarlo, multa por no presentarlo', 'Todo NIT abierto debe presentar sus estados financieros una vez al año, aunque se haya abierto el último día. Incluye los formularios 500 y 605. Si no se presentan, la multa es de 150 UFV.'],
@@ -52,14 +53,22 @@ window.RESPUESTAS = (function () {
     if (!T.hasOwnProperty(id)) return ''; var v = window.TARIFAS.valores();
     return T[id][1].replace('{balance}', function () { return balance(v); }).replace(/\{(\w+)\}/g, function (_, k) { return v[k]; });
   }
-  /* Preguntas que no están arriba: se guarda lo que contestó la IA, para repetir lo mismo la próxima vez (7 días, solo en esta tablet) */
+  /* Preguntas que no están arriba: se guarda para siempre (en esta tablet) lo que contestó la IA, para repetir lo mismo.
+     Si la respuesta habla de bolivianos, solo vale mientras los precios no cambien. CONFIG.quitarRespuestas: códigos de respuestas malas. */
   var CL = 'cx-aprendidas';
-  function firma() { return CONFIG.version + '|' + JSON.stringify(window.TARIFAS.valores()); }
-  function leer() { try { var g = JSON.parse(localStorage.getItem(CL) || '{}'); return g.firma === firma() ? g.lista.filter(function (x) { return Date.now() - x.f < 6048e5; }) : []; } catch (e) { return []; } }
+  function precios() { return JSON.stringify(window.TARIFAS.valores()); }
+  function todas() { try { return JSON.parse(localStorage.getItem(CL) || '{}').lista || []; } catch (e) { return []; } }
+  function leer() { var p = precios(), q = CONFIG.quitarRespuestas || []; return todas().filter(function (x) { return q.indexOf(x.id) < 0 && (!/boliviano/i.test(x.r) || x.p === p); }); }
+  function codigo(r) { var h = 5381; for (var i = 0; i < r.length; i++) h = (h * 33 ^ r.charCodeAt(i)) >>> 0; return 'g' + h.toString(36); }
   return {
     ids: function () { return Object.keys(T); }, cuando: function (id) { return T[id][0]; }, texto: texto,
     aprendidas: leer,
-    aprender: function (asunto, respuesta) { if (!asunto || !respuesta) return; var l = leer(); l.push({ id: 'g' + Date.now().toString(36), a: String(asunto).slice(0, 90), r: respuesta, f: Date.now() }); try { localStorage.setItem(CL, JSON.stringify({ firma: firma(), lista: l.slice(-40) })); } catch (e) {} },
+    aprender: function (asunto, respuesta) {
+      asunto = String(asunto || '').slice(0, 90); if (!asunto || !respuesta) return; var l = leer(), id = codigo(respuesta);
+      l = l.filter(function (x) { return x.id !== id; }); l.push({ id: id, a: asunto, r: respuesta, p: precios(), f: Date.now() });
+      try { localStorage.setItem(CL, JSON.stringify({ lista: l.slice(-150) })); } catch (e) {}
+      if (window.VOZ && VOZ.anotar) VOZ.anotar({ id: id, asunto: asunto, respuesta: respuesta });
+    },
     /* Para la IA: lista de temas y lo que ya se contestó */
     lista: function () { return Object.keys(T).map(function (k) { return '- ' + k + ': ' + T[k][0] + '. Dice: "' + texto(k) + '"'; }).concat(leer().map(function (x) { return '- ' + x.id + ': ' + x.a + '. Dice: "' + x.r + '"'; })).join('\n'); },
     buscar: function (id) { var t = texto(id); if (t) return t; var g = leer().filter(function (x) { return x.id === id; })[0]; return g ? g.r : ''; }
