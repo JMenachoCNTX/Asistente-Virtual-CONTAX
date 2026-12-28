@@ -14,9 +14,16 @@ function instrucciones() {
   const hoy = new Date().toLocaleDateString('es-BO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/La_Paz' });
   return `Eres el Contador Virtual de CONTAX. Atiendes por voz a personas frente a una pantalla. Hoy es ${hoy}.
 Recibes una pregunta en audio o en texto, en español de Bolivia.
-Devuelve "pregunta": lo que dijo la persona, transcrito tal cual (vacío si no se entiende o no hay voz), y "respuesta": lo que le contestas.
+Devuelve:
+- "pregunta": lo que dijo la persona, transcrito tal cual (vacío si no se entiende o no hay voz).
+- "tema": el nombre de un tema de la lista TEMAS, o "otro".
+- "respuesta": solo si el tema es "otro", lo que le contestas. Si no, vacío.
+- "asunto": solo si el tema es "otro", de qué trata la pregunta en pocas palabras, de forma general, sin nombres, números ni datos de la persona.
 
-La respuesta se lee en voz alta:
+TEMAS: cada uno ya tiene su respuesta escrita. Fíjate en lo que la persona quiere saber, no en las palabras: "requisitos para el NIT", "cómo saco mi NIT" y "quiero abrir un NIT" son el mismo tema. Si lo que dice el tema contesta la pregunta, elige ese tema. Usa "otro" solo si ninguno la contesta, por ejemplo un detalle o un caso particular que no aparece ahí, o una pregunta que continúa la charla y necesita otra respuesta.
+${window.RESPUESTAS.lista()}
+
+Cuando el tema es "otro", la respuesta se lee en voz alta:
 - Español claro y cordial, tratando de tú. Entre una y tres oraciones; un poco más solo si piden detalle.
 - Solo texto corrido: sin listas, asteriscos, emojis ni enlaces. Di "bolivianos", no "Bs". Escribe los números, años, precios y teléfonos siempre con cifras.
 - Si no se entiende el audio, pide que repita la pregunta.
@@ -48,7 +55,7 @@ async function preguntar(entrada, historial) {
   const contents = [];
   (historial || []).forEach(h => {
     contents.push({ role: 'user', parts: [{ text: h.pregunta }] });
-    contents.push({ role: 'model', parts: [{ text: JSON.stringify(h) }] });
+    contents.push({ role: 'model', parts: [{ text: JSON.stringify({ pregunta: h.pregunta, tema: 'otro', respuesta: h.respuesta }) }] });
   });
   contents.push({ role: 'user', parts: [entrada.audio ? { inlineData: { mimeType: 'audio/wav', data: entrada.audio } } : { text: entrada.texto }] });
 
@@ -61,13 +68,17 @@ async function preguntar(entrada, historial) {
         generationConfig: {
           thinkingConfig: { thinkingLevel: /lite/.test(nombre) ? 'MINIMAL' : 'LOW' },   // responde más rápido; los Flash grandes no aceptan MINIMAL
           responseMimeType: 'application/json',
-          responseSchema: Schema.object({ properties: { pregunta: Schema.string(), respuesta: Schema.string() } })
+          responseSchema: Schema.object({ properties: { pregunta: Schema.string(), tema: Schema.string(), respuesta: Schema.string(), asunto: Schema.string() }, optionalProperties: ['respuesta', 'asunto'], propertyOrdering: ['pregunta', 'tema', 'respuesta', 'asunto'] })
         }
       }, { timeout: entrada.audio ? 20000 : 12000 });   // si tarda más, prueba con el siguiente (la voz pesa más)
       const r = await modelo.generateContent({ contents });
       const j = JSON.parse(r.response.text());
+      const pregunta = String(j.pregunta || entrada.texto || ''), fija = window.RESPUESTAS.buscar(String(j.tema || '').trim());
+      if (fija) return { pregunta, respuesta: fija, tema: j.tema };
       if (!j.respuesta) throw new Error('vacía');
-      return { pregunta: String(j.pregunta || entrada.texto || ''), respuesta: String(j.respuesta).replace(/[*_#`]/g, '').trim() };
+      const respuesta = String(j.respuesta).replace(/[*_#`]/g, '').trim();
+      if (!(historial || []).length) window.RESPUESTAS.aprender(j.asunto, respuesta);   // la próxima vez se repite igual
+      return { pregunta, respuesta, tema: 'otro' };
     } catch (e) { ultimo = e; console.warn('IA', nombre, e); }
   }
   throw ultimo;
