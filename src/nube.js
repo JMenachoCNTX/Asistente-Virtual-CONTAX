@@ -2,13 +2,13 @@
    Se compila a js/nube.js con: npm run compilar */
 import './compatibilidad.js';
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
+import { initializeAppCheck, getToken, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from 'firebase/ai';
 import { getDatabase, ref, set, update, onValue, onDisconnect, serverTimestamp } from 'firebase/database';
 
 const C = window.CONFIG;
 const app = initializeApp(C.firebase);
-let ai = null;
+let ai = null, control = null;
 
 function instrucciones() {
   const hoy = new Date().toLocaleDateString('es-BO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/La_Paz' });
@@ -38,7 +38,7 @@ ${window.CONOCIMIENTO}`;
 function prepararIA() {
   if (ai) return;
   if (!C.recaptcha) throw new Error('sin-ia');
-  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(C.recaptcha), isTokenAutoRefreshEnabled: true });
+  control = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(C.recaptcha), isTokenAutoRefreshEnabled: true });
   ai = getAI(app, { backend: new GoogleAIBackend() });
 }
 
@@ -81,6 +81,8 @@ const sala = (c, x) => ref(base(), 'salas/' + c + '/' + x);
 window.NUBE = {
   preguntar,
   prepararIA,
+  /* Pase de App Check para el servicio de voz */
+  pase: async () => { prepararIA(); return (await getToken(control)).token; },
   enviar: (c, d) => set(sala(c, 'mensaje'), Object.assign({ ts: serverTimestamp() }, d)),
   oirMensaje: (c, f) => onValue(sala(c, 'mensaje'), s => f(s.val())),
   oirTV: (c, f) => onValue(sala(c, 'tv'), s => f(s.val())),

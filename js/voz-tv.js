@@ -32,6 +32,16 @@
     dormida: function () { return propia() && !!ctx && ctx.state !== 'running'; },
     forma: function (f) { if (f) { forma = f; try { localStorage.setItem('cx-forma', f); } catch (e) {} } return forma; },
     diagnostico: function () { return 'nativa:' + nativa.hay() + ' motor:' + (lista ? 'ok' : w ? 'cargando' : 'no') + ' ctx:' + (ctx ? ctx.state + '@' + ctx.currentTime.toFixed(1) : 'no') + ' forma:' + forma + (falla ? ' falla:' + falla : '') + ' ' + navigator.userAgent; },
+    /* Toca un audio ya hecho (voz natural) con la forma de sonido elegida */
+    tocar: function (b, fin, mal) {
+      parar();
+      if (forma === 2) {
+        if (!audio) return mal(); var u = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })), listo = function (f) { return function () { URL.revokeObjectURL(u); f(); }; };
+        audio.onended = listo(fin); audio.onerror = listo(mal); audio.src = u; audio.volume = 1; var p = audio.play(); if (p && p.catch) p.catch(function (e) { if (e.name !== 'AbortError') { falla = 'audio: ' + e.name; mal(); } }); return;
+      }
+      if (!ctx) return mal(); var mio = ++turno; if (ctx.state === 'suspended') ctx.resume();
+      ctx.decodeAudioData(b, function (d) { if (mio !== turno) return; var s = ctx.createBufferSource(); s.buffer = d; s.connect(ctx.destination); s.onended = fin; sonando = s; s.start(); }, mal);
+    },
     callar: function () { turno++; parar(); nativa.callar(); },
     decir: function (texto, fin, frase) {
       if (!propia()) return nativa.decir(texto, fin, frase);
