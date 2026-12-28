@@ -14,7 +14,7 @@
 </script>
 <link rel="apple-touch-icon" href="img/icono-app-principal-180.png"><link rel="icon" href="img/icono-app-principal-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=0.6.2">
+<link rel="stylesheet" href="estilo.css?v=0.6.3">
 <style>
 .logo{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));left:20px;height:24px;opacity:.75}
 .app{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(14px + env(safe-area-inset-bottom));text-align:center}
@@ -86,7 +86,7 @@
 <div class="capa" id="capaMic" hidden><div class="caja" role="dialog" aria-labelledby="tMic"><h2 id="tMic">Activa el micrófono</h2><p id="pMic"></p><ol id="lMic"></ol>
  <div class="fila"><button type="button" id="micNo">Cerrar</button><button type="button" class="si" id="micSi">Volver a intentar</button></div></div></div>
 </div>
-<script src="config.js?v=0.6.2"></script><script src="conocimiento.js?v=0.6.2"></script><script src="js/personaje.js?v=0.6.2"></script><script src="js/voz.js?v=0.6.2"></script><script src="js/microfono.js?v=0.6.2"></script><script src="js/nube.js?v=0.6.2"></script>
+<script src="config.js?v=0.6.3"></script><script src="conocimiento.js?v=0.6.3"></script><script src="js/personaje.js?v=0.6.3"></script><script src="js/voz.js?v=0.6.3"></script><script src="js/microfono.js?v=0.6.3"></script><script src="js/nube.js?v=0.6.3"></script>
 <script>
 (function(){
  var C=window.CONFIG,N=window.NUBE,$=function(i){return document.getElementById(i)},app=$('app');
@@ -142,8 +142,9 @@
  window.addEventListener('resize',orientar);
  /* Micrófono bloqueado: una página web no puede abrir los Ajustes del iPad, así que se explica cómo hacerlo */
  function ayudaMic(){
-  var ua=navigator.userAgent,ios=/iPad|iPhone/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),app=navigator.standalone;
+  var ua=navigator.userAgent,ios=/iPad|iPhone/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),app=navigator.standalone,otro=/CriOS/.test(ua)?'Chrome':/EdgiOS/.test(ua)?'Edge':/FxiOS/.test(ua)?'Firefox':/GSA\//.test(ua)?'Google':'';
   var pasos=!ios?['Toca el ícono que está al lado de la dirección de la página.','Entra a Permisos y activa Micrófono.','Vuelve aquí y toca “Volver a intentar”.']
+   :otro?['Abre Ajustes en tu iPhone o iPad (la app gris del engranaje).','Baja hasta '+otro+'. Si no lo ves, entra primero a Apps.','Activa Micrófono.','Vuelve aquí y toca “Volver a intentar”.']
    :app?['Abre Ajustes en el iPad y entra a Safari.','Baja hasta Micrófono y elige Permitir.','Vuelve aquí y toca “Volver a intentar”.']
    :['Toca AA, al lado de la dirección de la página.','Entra a Configuración del sitio web.','En Micrófono elige Permitir.','Toca “Volver a intentar”.'];
   $('pMic').textContent='Sin el micrófono no puedo escucharte. Toca “Volver a intentar”, luego el botón azul, y elige Permitir. Si no te pregunta, haz esto una sola vez:';
