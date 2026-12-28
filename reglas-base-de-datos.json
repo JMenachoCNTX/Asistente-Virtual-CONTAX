@@ -8,21 +8,58 @@
         "mensaje": {
           ".write": "$codigo.length === 6 && $codigo.matches(/^[0-9]+$/)",
           ".validate": "newData.hasChildren(['id','estado','ts'])",
-          "id": { ".validate": "newData.isString() && newData.val().length <= 40" },
-          "estado": { ".validate": "newData.isString() && newData.val().matches(/^(espera|escuchando|pensando|respuesta)$/)" },
-          "pregunta": { ".validate": "newData.isString() && newData.val().length <= 600" },
-          "respuesta": { ".validate": "newData.isString() && newData.val().length <= 2000" },
-          "ts": { ".validate": "newData.val() === now" },
-          "$otro": { ".validate": false }
+          "id": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "estado": {
+            ".validate": "newData.isString() && newData.val().matches(/^(espera|escuchando|pensando|respuesta)$/)"
+          },
+          "pregunta": {
+            ".validate": "newData.isString() && newData.val().length <= 600"
+          },
+          "respuesta": {
+            ".validate": "newData.isString() && newData.val().length <= 2000"
+          },
+          "ts": {
+            ".validate": "newData.val() === now"
+          },
+          "$otro": {
+            ".validate": false
+          }
         },
         "tv": {
           ".write": "$codigo.length === 6 && $codigo.matches(/^[0-9]+$/)",
-          "conectada": { ".validate": "newData.isBoolean()" },
-          "voz": { ".validate": "newData.isBoolean()" },
-          "termino": { ".validate": "newData.isString() && newData.val().length <= 40" },
-          "$otro": { ".validate": false }
+          "conectada": {
+            ".validate": "newData.isBoolean()"
+          },
+          "voz": {
+            ".validate": "newData.isBoolean()"
+          },
+          "termino": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "version": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "diag": {
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "$otro": {
+            ".validate": false
+          }
         },
-        "$otro": { ".validate": false }
+        "tablet": {
+          ".write": "$codigo.length === 6 && $codigo.matches(/^[0-9]+$/)",
+          "conectada": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$otro": {
+            ".validate": false
+          }
+        },
+        "$otro": {
+          ".validate": false
+        }
       }
     }
   }

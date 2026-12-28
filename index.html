@@ -14,7 +14,7 @@
 </script>
 <link rel="apple-touch-icon" href="img/icono-app-principal-180.png"><link rel="icon" href="img/icono-app-principal-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=0.8">
+<link rel="stylesheet" href="estilo.css?v=0.9">
 <style>
 .logo{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));left:20px;height:24px;opacity:.75}
 .app{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(14px + env(safe-area-inset-bottom));text-align:center}
@@ -72,9 +72,11 @@
 .modo-tv .sin-tv #charla{margin:0 auto}
 .modo-tv .controles{justify-content:space-between}
 .modo-tv #orienta{margin-left:0}
-#estadoTV{font-size:17px;color:var(--suave);margin-bottom:26px}
-#estadoTV:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#36c275;margin-right:9px}
-.sin-tv #estadoTV:before{background:#e5484d}
+#estadoTV{display:flex;justify-content:center;margin-bottom:26px}
+.en{display:flex;align-items:center;margin:0 9px}.en svg{width:42px;height:42px;display:block}
+.en b{display:block;margin:0 9px;border-radius:50%;color:#fff}.en b svg{width:28px;height:28px;stroke-width:3;padding:4px}
+.bien b{background:#1f9d55}.mal b{background:#d93a3f}.mal>svg{color:#ff8a8d}
+.pie{display:flex;align-items:center}.pie .en svg{width:24px;height:24px}#modoTxt{margin-right:5px}#pie{margin-left:5px}.modo-tv #enlaceP{display:none}
 #mando .mic{position:relative;width:176px;height:176px;border:0;border-radius:50%;background:var(--azul);flex:none;box-shadow:0 0 0 calc(var(--n,0)*46px) rgba(47,107,255,.32)}
 #mando .mic svg{width:76px;height:76px}
 .escuchando #mando .mic{background:#fff;color:var(--azul)}.pensando #mando .mic{background:var(--panel)}
@@ -97,7 +99,7 @@
 <main class="app" id="app">
  <p id="saludo">Hola, soy tu contador virtual. ¿Qué quieres saber?</p>
  <div id="charla" aria-live="polite"><p id="preg"></p><p id="resp"></p></div>
- <div id="mando"><p id="estadoTV"></p>
+ <div id="mando"><div id="estadoTV"></div>
   <div class="acciones" id="acciones"><button id="mInicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Inicio</button><button id="mAtras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Atrás</button><button id="mRepetir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>Repetir</button></div>
   <div class="ideas" id="ideas"><button>¿Cuánto cuestan los planes?</button><button>¿Cómo dejo mis facturas?</button><button>¿Cómo abro mi NIT?</button><button>¿Qué servicios tienen?</button></div></div>
  <p id="ayuda">Toca el botón y habla</p>
@@ -107,14 +109,14 @@
    <svg class="parar" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg></button>
   <div><div class="donde" role="group" aria-label="Dónde responder"><button id="enTablet" aria-pressed="true"><i>Modo </i>tablet</button><button id="enTV" aria-pressed="false"><i>Modo </i>TV</button></div></div></div>
 </main>
-<div class="pie"><span id="modoTxt"></span> · <span id="pie"></span></div>
+<div class="pie"><span id="enlaceP"></span><span id="modoTxt"></span> · <span id="pie"></span></div>
 <div class="capa" id="capa" hidden><form class="caja" id="caja"><h2>Conectar con la TV</h2><p>Abre la página de la TV y escribe aquí el código de 6 números que aparece en su pantalla.</p>
  <input id="codigo" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Código de la TV"><div class="err" id="err" role="alert"></div>
  <div class="fila"><button type="button" id="no">Cancelar</button><button class="si">Conectar</button></div></form></div>
 <div class="capa" id="capaMic" hidden><div class="caja" role="dialog" aria-labelledby="tMic"><h2 id="tMic">Activa el micrófono</h2><p id="pMic"></p><ol id="lMic"></ol>
  <div class="fila"><button type="button" id="micNo">Cerrar</button><button type="button" class="si" id="micSi">Volver a intentar</button></div></div></div>
 </div>
-<script src="config.js?v=0.8"></script><script src="conocimiento.js?v=0.8"></script><script src="js/personaje.js?v=0.8"></script><script src="js/voz.js?v=0.8"></script><script src="js/microfono.js?v=0.8"></script><script src="js/nube.js?v=0.8"></script>
+<script src="config.js?v=0.9"></script><script src="conocimiento.js?v=0.9"></script><script src="js/enlace.js?v=0.9"></script><script src="js/personaje.js?v=0.9"></script><script src="js/voz.js?v=0.9"></script><script src="js/microfono.js?v=0.9"></script><script src="js/nube.js?v=0.9"></script>
 <script>
 (function(){
  var C=window.CONFIG,N=window.NUBE,$=function(i){return document.getElementById(i)},app=$('app');
@@ -188,8 +190,14 @@
   $('lMic').innerHTML='';pasos.forEach(function(p){var li=document.createElement('li');li.textContent=p;$('lMic').appendChild(li)});$('capaMic').hidden=false}
  $('micNo').onclick=function(){$('capaMic').hidden=true};
  $('micSi').onclick=function(){location.reload()};   /* al recargar, el iPad vuelve a pedir el permiso */
+ /* Conexión con íconos: internet y TV */
+ var red=true,espRed=null,irse=null,enSala='';
+ function iconos(){var i=red&&navigator.onLine!==false,u=!!(tv&&tv.conectada);ENLACE.pintar($('estadoTV'),{internet:i,unidas:u,sonido:u?!!tv.voz:null});ENLACE.pintar($('enlaceP'),{internet:i,unidas:null,sonido:null})}
+ function presencia(){var q=donde==='tv'?codigo:'';if(q===enSala)return;if(irse){irse();irse=null}enSala=q;if(q)irse=N.presentar(q,'tablet')}
+ N.conexion(function(s){clearTimeout(espRed);if(s){red=true;iconos()}else espRed=setTimeout(function(){red=false;iconos()},4000)});
+ window.addEventListener('offline',iconos);window.addEventListener('online',iconos);
  /* Tablet o TV */
- function pintar(){$('enTablet').setAttribute('aria-pressed',donde==='tablet');$('enTV').setAttribute('aria-pressed',donde==='tv');var s=sinTV();vista();$('estadoTV').textContent=s?'Modo TV: la TV no está conectada. Abre asistente.contaxbolivia.com en la TV.':'Modo TV: la respuesta se ve y se escucha en la TV';$('modoTxt').textContent=donde==='tv'?'Modo TV':'Modo tablet';app.classList.toggle('sin-tv',s);$('enTV').setAttribute('aria-label',s?'TV, sin conexión':'TV')}
+ function pintar(){$('enTablet').setAttribute('aria-pressed',donde==='tablet');$('enTV').setAttribute('aria-pressed',donde==='tv');var s=sinTV();vista();presencia();iconos();$('modoTxt').textContent=donde==='tv'?'Modo TV':'Modo tablet';app.classList.toggle('sin-tv',s);$('enTV').setAttribute('aria-label',s?'TV, sin conexión':'TV')}
  function seguirTV(){if(cortarTV)cortarTV();tv=null;if(!codigo)return;cortarTV=N.oirTV(codigo,function(d){tv=d;pintar();if(d&&d.termino&&d.termino===id)terminar()})}
  $('enTablet').onclick=function(){aTV('espera');donde='tablet';guardar('cx-donde',donde);pintar()};
  $('enTV').onclick=function(){if(donde==='tv'||!codigo){$('err').textContent='';$('codigo').value=codigo;$('capa').hidden=false;$('codigo').focus();return}donde='tv';guardar('cx-donde',donde);pintar()};

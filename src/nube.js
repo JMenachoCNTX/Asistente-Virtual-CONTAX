@@ -82,10 +82,14 @@ window.NUBE = {
   oirMensaje: (c, f) => onValue(sala(c, 'mensaje'), s => f(s.val())),
   oirTV: (c, f) => onValue(sala(c, 'tv'), s => f(s.val())),
   avisarTV: (c, d) => update(sala(c, 'tv'), d),
-  presentarTV: (c, voz) => onValue(ref(base(), '.info/connected'), s => {
-    if (!s.val()) return;
-    onDisconnect(sala(c, 'tv')).remove().then(() => set(sala(c, 'tv'), { conectada: true, voz: !!voz }));
-  }),
+  oirTablet: (c, f) => onValue(sala(c, 'tablet'), s => f(s.val())),
+  /* Avisa que este equipo está presente ('tv' o 'tablet') y se borra solo si se corta. Devuelve cómo dejar de estarlo */
+  presentar: (c, quien, datos) => {
+    const r = sala(c, quien), cortar = onValue(ref(base(), '.info/connected'), s => {
+      if (s.val()) onDisconnect(r).remove().then(() => set(r, Object.assign({ conectada: true }, datos ? datos() : {}))).catch(e => console.warn('presencia', e));
+    });
+    return () => { cortar(); onDisconnect(r).cancel(); set(r, null).catch(() => {}); };
+  },
   conexion: f => onValue(ref(base(), '.info/connected'), s => f(!!s.val()))
 };
 window.dispatchEvent(new Event('nube-lista'));
