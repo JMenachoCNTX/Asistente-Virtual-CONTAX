@@ -1,5 +1,6 @@
 /* Conexión con Firebase: IA (Gemini) y enlace tablet ↔ TV.
    Se compila a js/nube.js con: npm run compilar */
+import './compatibilidad.js';
 import { initializeApp } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from 'firebase/ai';
@@ -59,7 +60,7 @@ async function preguntar(entrada, historial) {
           responseMimeType: 'application/json',
           responseSchema: Schema.object({ properties: { pregunta: Schema.string(), respuesta: Schema.string() } })
         }
-      }, { timeout: 12000 });   // si tarda más, prueba con el siguiente
+      }, { timeout: entrada.audio ? 20000 : 12000 });   // si tarda más, prueba con el siguiente (la voz pesa más)
       const r = await modelo.generateContent({ contents });
       const j = JSON.parse(r.response.text());
       if (!j.respuesta) throw new Error('vacía');

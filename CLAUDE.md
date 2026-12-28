@@ -24,4 +24,4 @@ Terminal de consultas por voz: la persona toca el micrófono en la tablet (iPad 
 - **Repositorio PÚBLICO:** nunca subir claves privadas ni datos de clientes.
 - La versión gratis de Gemini puede usar lo que se consulta para mejorar los servicios de Google. No conectar datos de clientes así.
 - Al cambiar algo: subir `version` en `config.js` y el `?v=` de `index.html` y `tv.html`.
-- Compatibilidad: Safari 15 y navegadores viejos de TV.
+- Compatibilidad: Safari 15 y navegadores viejos de TV. `src/compatibilidad.js` agrega lo que les falta (p. ej. `AbortSignal.any`). Al actualizar Firebase, probar borrando esas funciones: en una computadora moderna el error no se ve.
