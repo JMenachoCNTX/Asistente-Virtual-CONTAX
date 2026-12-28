@@ -1,4 +1,9 @@
 /* Voz del asistente (lee en voz alta con la voz del propio equipo) */
+/* Cómo se dicen teléfonos y direcciones de internet */
+window.PRONUNCIAR = function (t) {
+  return t.replace(/\b\d{3}-?\d{5}\b/g, function (n) { return n.replace(/\D/g, '').split('').join(' ').replace(/^(\S \S \S) /, '$1, '); })
+    .replace(/@/g, ' arroba ').replace(/(\w)\.(com|bo|gob|net|org)\b/gi, '$1 punto $2').replace(/\bRCV\b/g, 'erre ce ve').replace(/\bQR\b/g, 'cu erre');
+};
 window.VOZ = (function () {
   var s = window.speechSynthesis, turno = 0;
   function voces() { try { return s ? s.getVoices().filter(function (v) { return /^es/i.test(v.lang); }) : []; } catch (e) { return []; } }
@@ -29,7 +34,7 @@ window.VOZ = (function () {
         if (mio !== turno) return;
         if (i >= partes.length) return fin();
         if (alFrase) alFrase(partes[i].trim());
-        var u = new SpeechSynthesisUtterance(partes[i++]);
+        var u = new SpeechSynthesisUtterance(window.PRONUNCIAR(partes[i++]));
         u.lang = v ? v.lang : 'es-MX'; if (v) u.voice = v; u.rate = 1;
         u.onend = seguir; u.onerror = seguir;
         window.__voz = u; s.speak(u);

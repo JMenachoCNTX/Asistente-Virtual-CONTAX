@@ -3,7 +3,7 @@
 <title>Asistente Virtual CONTAX · TV</title>
 <script>if(location.protocol==='http:'&&/contaxbolivia\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
 <link rel="icon" href="img/icono-app-principal-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css?v=0.7.1">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css?v=0.8">
 <style>
 /* --a y --b son el 1% del ancho y del alto de la pantalla YA girada; en vertical la letra se agranda (--l) */
 :root{--a:1vw;--b:1vh;--l:1}
@@ -41,12 +41,12 @@
 </style></head><body id="cuerpo"><div id="giro">
 <div class="foto" id="foto" role="img" aria-label="Contador virtual de CONTAX"></div><img class="logo" src="img/contax-horizontal-blanco.svg" alt="CONTAX">
 <main class="texto"><div id="estado"></div><div id="grande" aria-live="polite"></div></main>
-<div class="pie"><span id="red"></span> · v<span id="ver"></span> · Código<b id="cod"></b></div>
+<div class="pie"><span id="red"></span><span id="son"></span> · v<span id="ver"></span> · Código<b id="cod"></b></div>
 <div class="inicio" id="inicio"><p>Escribe este código en la tablet, en el botón “TV”</p><p class="cod" id="cod2"></p><button id="ok">Presiona OK para empezar</button><button id="orienta"></button><button id="llena">Pantalla completa: no</button><p class="nota">Para volver a esta pantalla, presiona OK en el control.</p></div></div>
-<script src="config.js?v=0.7.1"></script><script src="js/personaje-tv.js?v=0.7.1"></script><script src="js/voz.js?v=0.7.1"></script><script src="js/nube.js?v=0.7.1"></script>
+<script src="config.js?v=0.8"></script><script src="js/personaje-tv.js?v=0.8"></script><script src="js/voz.js?v=0.8"></script><script src="js/voz-tv.js?v=0.8"></script><script src="js/nube.js?v=0.8"></script>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i)},N=window.NUBE,c=null,ultimo='',listo=false;
+ var $=function(i){return document.getElementById(i)},N=window.NUBE,c=null,ultimo='',listo=false,primero=true;
  try{c=localStorage.getItem('cx-tv')}catch(e){}
  if(!/^\d{6}$/.test(c||'')){var a=new Uint32Array(1);crypto.getRandomValues(a);c=String(100000+a[0]%900000);try{localStorage.setItem('cx-tv',c)}catch(e){}}
  $('cod').textContent=$('cod2').textContent=c;$('ver').textContent=CONFIG.version;
@@ -61,7 +61,7 @@
   else if(m.estado==='pensando')ver('','Un momento, estoy buscando tu respuesta…');
   else if(m.estado==='respuesta'){ver(m.pregunta?'“'+m.pregunta+'”':'',m.respuesta||'',true);
    var fin=function(){PERSONAJE.poner('espera');ver(m.pregunta?'“'+m.pregunta+'”':'',m.respuesta||'');N.avisarTV(c,{termino:m.id})};
-   if(VOZ.hay())VOZ.decir(m.respuesta||'',fin,function(f){$('grande').className=f.length>230?'largo':'';$('grande').textContent=f});else setTimeout(function(){if(ultimo!==clave)return;PERSONAJE.poner('espera');$('cuerpo').className=''},4000+(m.respuesta||'').length*65)}
+   VOZ.decir(m.respuesta||'',fin,function(f){$('grande').className=f.length>230?'largo':'';$('grande').textContent=f})}
   else espera();
  }
  PERSONAJE.iniciar($('foto'));
@@ -76,8 +76,8 @@
  $('llena').onclick=function(){var d=document,p;try{p=d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}};
  document.addEventListener('fullscreenchange',function(){$('llena').textContent='Pantalla completa: '+(document.fullscreenElement?'sí':'no')});
  $('ok').onclick=function(){VOZ.despertar();$('inicio').hidden=true;if(listo)return;listo=true;$('ok').textContent='Continuar';espera();
-  var primero=true;N.oirMensaje(c,function(m){if(primero){primero=false;if(m)ultimo=m.id+m.estado+m.ts;return}llega(m)});
-  N.avisarTV(c,{voz:VOZ.hay()}).catch(function(){});
+  VOZ.cuandoLista(function(){N.avisarTV(c,{voz:VOZ.hay()}).catch(function(){});$('son').textContent=VOZ.hay()?' · Con sonido':' · Sin sonido';if(!ultimo||primero)VOZ.decir('Hola, soy tu contador virtual.')});
+  N.oirMensaje(c,function(m){if(primero){primero=false;if(m)ultimo=m.id+m.estado+m.ts;return}llega(m)});
   try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}};
  setTimeout(function(){N.presentarTV(c,VOZ.hay())},1000);
  $('ok').focus();var BOTONES=[$('ok'),$('orienta'),$('llena')];document.addEventListener('keydown',function(e){

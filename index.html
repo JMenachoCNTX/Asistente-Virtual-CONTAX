@@ -14,7 +14,7 @@
 </script>
 <link rel="apple-touch-icon" href="img/icono-app-principal-180.png"><link rel="icon" href="img/icono-app-principal-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=0.7.1">
+<link rel="stylesheet" href="estilo.css?v=0.8">
 <style>
 .logo{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));left:20px;height:24px;opacity:.75}
 .app{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(14px + env(safe-area-inset-bottom));text-align:center}
@@ -33,7 +33,7 @@
 .en-inicio #orienta{margin-left:0}
 #orienta svg{width:22px;height:22px;display:block;margin:auto}
 #orienta.fija{background:rgba(255,255,255,.8);color:var(--fondo)}
-.donde{display:flex}
+.donde{display:flex}.donde i{display:none;font-style:normal}#enTablet{text-transform:capitalize}.modo-tv .donde i{display:inline}.modo-tv #enTablet{text-transform:none}
 .donde button{height:44px;padding:0 15px;font-size:14px;color:#dbe4ef}
 .donde button:first-child{border-radius:22px 0 0 22px;border-right:0}.donde button:last-child{border-radius:0 22px 22px 0}
 .donde button[aria-pressed=true]{background:rgba(255,255,255,.8);color:var(--fondo);font-weight:600}
@@ -45,7 +45,7 @@
 .escuchando .mic .parar,.respondiendo .mic .parar{display:block}.escuchando .mic .voz,.respondiendo .mic .voz{display:none}
 .pensando .controles .mic{background:rgba(10,30,66,.6)}
 .pensando .mic:after{content:"";position:absolute;top:-5px;left:-5px;right:-5px;bottom:-5px;border-radius:50%;border:4px solid transparent;border-top-color:#fff;animation:girar 1s linear infinite}
-.pie{position:absolute;right:20px;top:calc(18px + env(safe-area-inset-top));font-size:11px;color:var(--suave);opacity:.7;z-index:3}
+.pie{position:absolute;right:20px;top:calc(18px + env(safe-area-inset-top));font-size:13px;color:var(--suave);opacity:.9;z-index:3;max-width:52%;text-align:right}
 .capa{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,10,28,.82);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
 .caja{background:#fff;color:#011230;border-radius:20px;padding:30px;width:100%;max-width:460px}
 .caja h2{font-size:26px;font-weight:600}.caja p{margin:10px 0 18px;line-height:1.45;font-size:17px;color:#3d4d5c}
@@ -89,6 +89,7 @@
 @media (max-height:470px){.ideas{display:none}}
 @media (max-width:600px){.acciones button{min-width:0;padding:0 14px;font-size:16px;margin:4px}}
 @media (max-height:520px),(max-width:520px){.ancha~.app{padding-top:44px}.ancha~.app.en-inicio #saludo{font-size:22px}.ancha~.app #resp{font-size:18px;max-height:calc(var(--alto,1vh)*38)}.ancha~.app #preg{font-size:14px;margin-bottom:4px}}
+@media (max-width:760px){.modo-tv .donde i{display:none}.modo-tv #enTablet{text-transform:capitalize}}
 @media (max-width:600px){.app{padding-left:12px;padding-right:12px}#resp{font-size:17px}#inicio,.donde button{font-size:13px}#inicio{padding:0 12px 0 9px}.donde button{padding:0 11px}.controles .mic{width:68px;height:68px}}
 </style></head>
 <body><div id="giro"><div class="foto" id="foto" role="img" aria-label="Contador virtual de CONTAX"></div>
@@ -104,16 +105,16 @@
   <button class="mic" id="mic" aria-label="Hablar">
    <svg class="voz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg>
    <svg class="parar" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg></button>
-  <div><div class="donde" role="group" aria-label="Dónde responder"><button id="enTablet" aria-pressed="true">Tablet</button><button id="enTV" aria-pressed="false">TV</button></div></div></div>
+  <div><div class="donde" role="group" aria-label="Dónde responder"><button id="enTablet" aria-pressed="true"><i>Modo </i>tablet</button><button id="enTV" aria-pressed="false"><i>Modo </i>TV</button></div></div></div>
 </main>
-<div class="pie" id="pie"></div>
+<div class="pie"><span id="modoTxt"></span> · <span id="pie"></span></div>
 <div class="capa" id="capa" hidden><form class="caja" id="caja"><h2>Conectar con la TV</h2><p>Abre la página de la TV y escribe aquí el código de 6 números que aparece en su pantalla.</p>
  <input id="codigo" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Código de la TV"><div class="err" id="err" role="alert"></div>
  <div class="fila"><button type="button" id="no">Cancelar</button><button class="si">Conectar</button></div></form></div>
 <div class="capa" id="capaMic" hidden><div class="caja" role="dialog" aria-labelledby="tMic"><h2 id="tMic">Activa el micrófono</h2><p id="pMic"></p><ol id="lMic"></ol>
  <div class="fila"><button type="button" id="micNo">Cerrar</button><button type="button" class="si" id="micSi">Volver a intentar</button></div></div></div>
 </div>
-<script src="config.js?v=0.7.1"></script><script src="conocimiento.js?v=0.7.1"></script><script src="js/personaje.js?v=0.7.1"></script><script src="js/voz.js?v=0.7.1"></script><script src="js/microfono.js?v=0.7.1"></script><script src="js/nube.js?v=0.7.1"></script>
+<script src="config.js?v=0.8"></script><script src="conocimiento.js?v=0.8"></script><script src="js/personaje.js?v=0.8"></script><script src="js/voz.js?v=0.8"></script><script src="js/microfono.js?v=0.8"></script><script src="js/nube.js?v=0.8"></script>
 <script>
 (function(){
  var C=window.CONFIG,N=window.NUBE,$=function(i){return document.getElementById(i)},app=$('app');
@@ -135,7 +136,8 @@
   mostrar(x.pregunta,x.respuesta);poner('respondiendo');
   var usaTV=donde==='tv'&&tv&&tv.conectada;
   aTV('respuesta',x);
-  if(usaTV&&tv.voz){limite=setTimeout(terminar,8000+x.respuesta.length*140);return}
+  /* Modo TV: el sonido es siempre de la TV; la tablet no habla */
+  if(donde==='tv'){limite=setTimeout(terminar,usaTV?10000+x.respuesta.length*140:4000+x.respuesta.length*60);return}
   VOZ.decir(x.respuesta,function(){$('resp').textContent=x.respuesta;terminar()},function(f){$('resp').textContent=f});
  }
  function falla(e){console.error(e);var m=String(e&&e.message||e);
@@ -144,7 +146,7 @@
   responder({pregunta:'',respuesta:t})}
  function consultar(ent){var mio=id;poner('pensando');aTV('pensando');
   N.preguntar(ent,historial.slice(-4)).then(function(x){if(mio!==id||estado!=='pensando')return;if(x.pregunta)historial.push(x);vistas.push(x);pos=vistas.length-1;responder(x)}).catch(function(e){if(mio===id&&estado==='pensando')falla(e)})}
- function nuevo(){VOZ.callar();clearTimeout(limite);id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);VOZ.despertar()}
+ function nuevo(){VOZ.callar();clearTimeout(limite);id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(donde!=='tv')VOZ.despertar()}
  $('mic').onclick=function(){
   if(estado==='escuchando'){MICROFONO.terminar();return}
   if(estado==='permiso')return;
@@ -187,7 +189,7 @@
  $('micNo').onclick=function(){$('capaMic').hidden=true};
  $('micSi').onclick=function(){location.reload()};   /* al recargar, el iPad vuelve a pedir el permiso */
  /* Tablet o TV */
- function pintar(){$('enTablet').setAttribute('aria-pressed',donde==='tablet');$('enTV').setAttribute('aria-pressed',donde==='tv');var s=sinTV();vista();$('estadoTV').textContent=s?'La TV no está conectada':'Las respuestas salen en la TV';app.classList.toggle('sin-tv',s);$('enTV').setAttribute('aria-label',s?'TV, sin conexión':'TV')}
+ function pintar(){$('enTablet').setAttribute('aria-pressed',donde==='tablet');$('enTV').setAttribute('aria-pressed',donde==='tv');var s=sinTV();vista();$('estadoTV').textContent=s?'Modo TV: la TV no está conectada. Abre asistente.contaxbolivia.com en la TV.':'Modo TV: la respuesta se ve y se escucha en la TV';$('modoTxt').textContent=donde==='tv'?'Modo TV':'Modo tablet';app.classList.toggle('sin-tv',s);$('enTV').setAttribute('aria-label',s?'TV, sin conexión':'TV')}
  function seguirTV(){if(cortarTV)cortarTV();tv=null;if(!codigo)return;cortarTV=N.oirTV(codigo,function(d){tv=d;pintar();if(d&&d.termino&&d.termino===id)terminar()})}
  $('enTablet').onclick=function(){aTV('espera');donde='tablet';guardar('cx-donde',donde);pintar()};
  $('enTV').onclick=function(){if(donde==='tv'||!codigo){$('err').textContent='';$('codigo').value=codigo;$('capa').hidden=false;$('codigo').focus();return}donde='tv';guardar('cx-donde',donde);pintar()};
